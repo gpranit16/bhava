@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>BHĀVA — Bengaluru Habitat &amp; Vegetation Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #faf8f2;
+        color: #172017;
+      }
+    }
+    ::selection {
+      background-color: #ffdcc3;
+      color: #2f1500;
+    }
+    .specimen-card {
+      background: #ffffff;
+      border: 1px solid rgba(23, 32, 23, 0.08);
+      transition: all 0.25s ease;
+    }
+    .specimen-card:hover {
+      border-color: rgba(46, 111, 64, 0.3);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.04);
+    }
+  </style>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#faf8f2",
+            "surface-subtle": "#f3efe4",
+            "primary": "#172017",
+            "forest": "#253d2c",
+            "emerald": "#2e6f40",
+            "secondary": "#914c00",
+            "accent": "#d47e30",
+            "muted": "#636e63"
+          },
+          fontFamily: {
+            "serif": ["EB Garamond", "serif"],
+            "sans": ["\"Source Sans 3\"", "sans-serif"],
+            "mono": ["\"Courier Prime\"", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-sans text-primary antialiased min-h-screen">
+
+  <!-- MINIMAL CLEAN HEADER -->
+  <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur border-b border-primary/10">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 group">
+        <span class="w-7 h-7 rounded bg-forest text-surface flex items-center justify-center font-serif text-base font-bold">भ</span>
+        <div class="flex items-baseline gap-2">
+          <span class="font-serif text-xl tracking-tight text-primary font-bold group-hover:text-emerald transition-colors">BHĀVA</span>
+          <span class="font-mono text-[10px] text-accent tracking-widest uppercase hidden sm:inline">BENGALURU</span>
+        </div>
+      </a>
+
+      <!-- Clean Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-mono tracking-wider">
+        <a href="/" class="text-emerald font-bold border-b border-emerald pb-0.5">HOME</a>
+        <a href="/explore" class="text-muted hover:text-primary transition-colors flex items-center gap-1.5">
+          <span>MAP</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+        </a>
+        <a href="/insights" class="text-muted hover:text-primary transition-colors">INSIGHTS</a>
+        <a href="/ai-field-notes" class="text-muted hover:text-primary transition-colors">AI NOTES</a>
+        <a href="/species" class="text-muted hover:text-primary transition-colors">SPECIES</a>
+        <a href="/methodology" class="text-muted hover:text-primary transition-colors">METHODOLOGY</a>
+        <a href="/data-transparency" class="text-muted hover:text-primary transition-colors">TRANSPARENCY</a>
+        <a href="/about" class="text-muted hover:text-primary transition-colors">ABOUT</a>
+      </nav>
+
+      <!-- CTA on Right -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="/explore" class="px-3.5 py-1.5 bg-forest text-surface text-xs font-mono tracking-wider uppercase rounded hover:bg-emerald transition-colors">
+          LAUNCH MAP
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-1.5 text-primary rounded" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-xl">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-surface-subtle border-b border-primary/10 px-6 py-4 space-y-2 text-xs font-mono">
+      <a href="/" class="block py-1 text-emerald font-bold">HOME</a>
+      <a href="/explore" class="block py-1 text-muted hover:text-primary">EXPLORE MAP</a>
+      <a href="/insights" class="block py-1 text-muted hover:text-primary">INSIGHTS</a>
+      <a href="/ai-field-notes" class="block py-1 text-muted hover:text-primary">AI NOTES</a>
+      <a href="/species" class="block py-1 text-muted hover:text-primary">SPECIES</a>
+      <a href="/methodology" class="block py-1 text-muted hover:text-primary">METHODOLOGY</a>
+      <a href="/data-sources" class="block py-1 text-muted hover:text-primary">DATA SOURCES</a>
+      <a href="/data-transparency" class="block py-1 text-muted hover:text-primary">TRANSPARENCY</a>
+      <a href="/about" class="block py-1 text-muted hover:text-primary">ABOUT</a>
+    </div>
+  </header>
+
+  <!-- MAIN HERO & EDITORIAL CONTENT -->
+  <main class="max-w-5xl mx-auto px-6 py-12 lg:py-20">
+
+    <!-- HERO SECTION -->
+    <section class="mb-20">
+      <div class="flex items-center gap-2 text-accent font-mono text-xs uppercase tracking-widest mb-4">
+        <span class="w-2 h-2 rounded-full bg-accent"></span>
+        <span>EVS PROBLEM STATEMENT 82</span>
+      </div>
+
+      <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-primary font-normal tracking-tight leading-[1.05] mb-6">
+        BHĀVA
+      </h1>
+
+      <p class="font-serif text-2xl sm:text-3xl text-muted font-normal leading-relaxed italic mb-8 max-w-2xl">
+        “Read the living landscape of Bengaluru.”
+      </p>
+
+      <p class="font-sans text-base sm:text-lg text-primary max-w-2xl leading-relaxed mb-8">
+        Mapping the spatial occurrence of invasive <span class="italic font-semibold">Lantana camara</span> across Greater Bengaluru and evaluating dry-season surface greenness across affected and less-affected analytical cells.
+      </p>
+
+      <!-- Key Call to Actions -->
+      <div class="flex flex-wrap items-center gap-4 mb-14">
+        <a href="/explore" class="inline-flex items-center gap-2 px-6 py-3.5 bg-forest text-surface font-mono text-xs tracking-widest uppercase hover:bg-emerald transition-colors rounded shadow-sm">
+          <span>EXPLORE THE MAP</span>
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+        <a href="/insights" class="inline-flex items-center gap-2 px-6 py-3.5 border border-primary/20 text-primary font-mono text-xs tracking-widest uppercase hover:bg-surface-subtle transition-colors rounded">
+          <span>READ THE INSIGHTS</span>
+          <span class="material-symbols-outlined text-sm">insights</span>
+        </a>
+      </div>
+
+      <!-- Clean 4-Stat Metric Row -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono pt-6 border-t border-primary/10">
+        <div class="specimen-card p-5 rounded-lg">
+          <span class="text-muted text-[11px] block mb-1">OBSERVATIONS</span>
+          <span class="font-serif text-3xl font-bold text-primary block">275</span>
+          <span class="text-[10px] text-muted block mt-1">Verified iNaturalist records</span>
+        </div>
+
+        <div class="specimen-card p-5 rounded-lg">
+          <span class="text-muted text-[11px] block mb-1">SPATIAL GRID</span>
+          <span class="font-serif text-3xl font-bold text-primary block">625</span>
+          <span class="text-[10px] text-muted block mt-1">25 × 25 cells (~4.8 km²)</span>
+        </div>
+
+        <div class="specimen-card p-5 rounded-lg">
+          <span class="text-muted text-[11px] block mb-1">OBSERVED CELLS</span>
+          <span class="font-serif text-3xl font-bold text-emerald block">114</span>
+          <span class="text-[10px] text-muted block mt-1">511 with no records</span>
+        </div>
+
+        <div class="specimen-card p-5 rounded-lg">
+          <span class="text-muted text-[11px] block mb-1">SENTINEL-2 NDVI</span>
+          <span class="font-serif text-3xl font-bold text-accent block">+0.0018</span>
+          <span class="text-[10px] text-muted block mt-1">Observed mean difference</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH PIPELINE: HOW IT WORKS -->
+    <section class="mb-20">
+      <div class="flex items-baseline justify-between border-b border-primary/10 pb-3 mb-8">
+        <div>
+          <span class="font-mono text-xs text-accent uppercase tracking-widest block mb-1">METHODOLOGY</span>
+          <h2 class="font-serif text-3xl text-primary font-normal">How It Works</h2>
+        </div>
+        <span class="font-mono text-xs text-muted hidden sm:inline">REPRODUCIBLE PIPELINE</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+        <!-- Step 1 -->
+        <div class="specimen-card p-6 rounded-lg flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs text-accent font-bold block mb-2">01 // INTAKE</span>
+            <h3 class="font-serif text-xl font-bold text-primary mb-2">iNaturalist</h3>
+            <p class="font-sans text-xs text-muted leading-relaxed mb-4">
+              275 verified records of <span class="italic">Lantana camara</span> (Taxon 50333 &amp; 136410) within Greater Bengaluru bounds.
+            </p>
+          </div>
+          <span class="font-mono text-[10px] text-primary block pt-2 border-t border-primary/5">275 observations</span>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="specimen-card p-6 rounded-lg flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs text-accent font-bold block mb-2">02 // GRID</span>
+            <h3 class="font-serif text-xl font-bold text-primary mb-2">Spatial Matrix</h3>
+            <p class="font-sans text-xs text-muted leading-relaxed mb-4">
+              25 × 25 uniform grid (625 cells, ~4.8 km² each) classified into HIGH (28), MEDIUM (17), LOW (69), and NO_OBSERVATIONS (511).
+            </p>
+          </div>
+          <span class="font-mono text-[10px] text-primary block pt-2 border-t border-primary/5">625 cells</span>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="specimen-card p-6 rounded-lg flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs text-accent font-bold block mb-2">03 // SATELLITE</span>
+            <h3 class="font-serif text-xl font-bold text-primary mb-2">Sentinel-2 L2A</h3>
+            <p class="font-sans text-xs text-muted leading-relaxed mb-4">
+              Dry-season benchmark scene (28 March 2024). Cell mean NDVI calculated from 10m surface reflectance B04 (Red) &amp; B08 (NIR).
+            </p>
+          </div>
+          <span class="font-mono text-[10px] text-primary block pt-2 border-t border-primary/5">28 March 2024</span>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="specimen-card p-6 rounded-lg flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs text-accent font-bold block mb-2">04 // INFERENCE</span>
+            <h3 class="font-serif text-xl font-bold text-primary mb-2">Comparison</h3>
+            <p class="font-sans text-xs text-muted leading-relaxed mb-4">
+              HIGH Mean NDVI = 0.1814 vs LOW Mean = 0.1796. Observed difference is +0.0018 (+1.0%), reported strictly within non-causal bounds.
+            </p>
+          </div>
+          <span class="font-mono text-[10px] text-accent font-bold block pt-2 border-t border-primary/5">+0.0018 difference</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCIENTIFIC BOUNDARIES & CAVEATS -->
+    <section class="mb-20 p-8 specimen-card rounded-lg bg-surface-subtle border border-primary/5">
+      <div class="flex items-center gap-2 mb-3 font-mono text-xs text-accent font-bold uppercase tracking-wider">
+        <span class="material-symbols-outlined text-base">verified_user</span>
+        <span>SCIENTIFIC PRINCIPLES &amp; GUARDRAILS</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-muted font-sans leading-relaxed">
+        <div>
+          <span class="font-bold text-primary block mb-1">Recorded Occurrence ≠ True Abundance</span>
+          <p>
+            Observation counts reflect citizen scientist activity and physical accessibility rather than total biological population counts.
+          </p>
+        </div>
+        <div>
+          <span class="font-bold text-primary block mb-1">No Records ≠ Species Absence</span>
+          <p>
+            Cells with zero recorded observations represent unrecorded areas, not confirmed absence of the species.
+          </p>
+        </div>
+        <div>
+          <span class="font-bold text-primary block mb-1">Small Observed NDVI Difference</span>
+          <p>
+            The difference between HIGH and LOW cohorts is +0.0018 (+1.0%), representing an observed association in public records rather than strong ecological impact.
+          </p>
+        </div>
+        <div>
+          <span class="font-bold text-primary block mb-1">Correlation ≠ Causation</span>
+          <p>
+            Observed spatial association in a single benchmark scene does not establish ecological causation without multi-year transect fieldwork.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER NAV -->
+    <footer class="pt-8 border-t border-primary/10 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-muted">
+      <div>
+        <span class="text-primary font-bold">BHĀVA</span> · Bengaluru Habitat &amp; Vegetation Analysis
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="/explore" class="hover:text-primary transition-colors">Map</a>
+        <a href="/insights" class="hover:text-primary transition-colors">Insights</a>
+        <a href="/methodology" class="hover:text-primary transition-colors">Methodology</a>
+        <a href="/about" class="hover:text-primary transition-colors">About</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', () => {
+        drawer.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body>
+</html>

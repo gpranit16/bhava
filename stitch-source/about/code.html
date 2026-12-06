@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>About BHĀVA — Academic Mandate, POs &amp; SDGs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #f2fced;
+        color: #151e15;
+      }
+    }
+    ::selection {
+      background-color: #ffdcc3;
+      color: #2f1500;
+    }
+    .paper-texture {
+      background-image: radial-gradient(#151e15 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+      opacity: 0.04;
+    }
+    .specimen-border {
+      border: 1px solid rgba(15, 39, 24, 0.15);
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.9; }
+    }
+    .pulse-soft {
+      animation: pulseSoft 2.5s infinite ease-in-out;
+    }
+  </style>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#f2fced",
+            "surface-dim": "#d2ddcf",
+            "surface-bright": "#f2fced",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#ecf7e8",
+            "surface-container": "#e6f1e2",
+            "surface-container-high": "#e1ebdc",
+            "surface-container-highest": "#dbe6d7",
+            "on-surface": "#151e15",
+            "on-surface-variant": "#424843",
+            "primary": "#0f2718",
+            "primary-container": "#253d2c",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#8da892",
+            "secondary": "#914c00",
+            "secondary-container": "#fea04f",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#ffdcc3",
+            "on-secondary-fixed": "#2f1500",
+            "tertiary": "#002911",
+            "tertiary-fixed-dim": "#85d89b",
+            "outline": "#737972",
+            "outline-variant": "#c2c8c1",
+            "earth-brown": "#5a3e2b"
+          },
+          fontFamily: {
+            "serif": ["EB Garamond", "serif"],
+            "sans": ["\"Source Sans 3\"", "sans-serif"],
+            "mono": ["\"Courier Prime\"", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-sans text-on-surface antialiased relative min-h-screen">
+  <div class="fixed inset-0 paper-texture pointer-events-none z-0"></div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur border-b border-primary/10">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 group">
+        <span class="w-7 h-7 rounded bg-primary-container text-surface flex items-center justify-center font-serif text-base font-bold">भ</span>
+        <div class="flex items-baseline gap-2">
+          <span class="font-serif text-xl tracking-tight text-primary font-bold group-hover:text-secondary transition-colors">BHĀVA</span>
+          <span class="font-mono text-[10px] text-secondary tracking-widest uppercase hidden sm:inline">ABOUT</span>
+        </div>
+      </a>
+
+      <!-- Clean Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-mono tracking-wider">
+        <a href="/" class="text-on-surface-variant hover:text-primary transition-colors">HOME</a>
+        <a href="/explore" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5">
+          <span>MAP</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+        </a>
+        <a href="/insights" class="text-on-surface-variant hover:text-primary transition-colors">INSIGHTS</a>
+        <a href="/ai-field-notes" class="text-on-surface-variant hover:text-primary transition-colors">AI NOTES</a>
+        <a href="/species" class="text-on-surface-variant hover:text-primary transition-colors">SPECIES</a>
+        <a href="/methodology" class="text-on-surface-variant hover:text-primary transition-colors">METHODOLOGY</a>
+        <a href="/data-transparency" class="text-on-surface-variant hover:text-primary transition-colors">TRANSPARENCY</a>
+        <a href="/about" class="text-primary font-bold border-b border-primary pb-0.5">ABOUT</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-1.5 text-primary rounded" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-xl">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-surface-container-low border-b border-primary/10 px-6 py-4 space-y-2 text-xs font-mono">
+      <a href="/" class="block py-1 text-on-surface-variant hover:text-primary">HOME</a>
+      <a href="/explore" class="block py-1 text-on-surface-variant hover:text-primary">EXPLORE MAP</a>
+      <a href="/insights" class="block py-1 text-on-surface-variant hover:text-primary">INSIGHTS</a>
+      <a href="/ai-field-notes" class="block py-1 text-on-surface-variant hover:text-primary">AI NOTES</a>
+      <a href="/species" class="block py-1 text-on-surface-variant hover:text-primary">SPECIES</a>
+      <a href="/methodology" class="block py-1 text-on-surface-variant hover:text-primary">METHODOLOGY</a>
+      <a href="/data-sources" class="block py-1 text-on-surface-variant hover:text-primary">DATA SOURCES</a>
+      <a href="/data-transparency" class="block py-1 text-on-surface-variant hover:text-primary">TRANSPARENCY</a>
+      <a href="/about" class="block py-1 text-primary font-bold">ABOUT</a>
+    </div>
+  </header>
+
+  <!-- MAIN EDITORIAL CONTENT -->
+  <main class="relative z-10 py-12 px-6 sm:px-10 lg:px-12 max-w-6xl mx-auto">
+
+    <!-- HERO -->
+    <section class="py-12 border-b border-primary/15">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 text-secondary mb-3 font-serif italic text-lg">
+          <span class="material-symbols-outlined text-sm">nature_people</span>
+          <span>Bengaluru Habitat &amp; Vegetation Analysis</span>
+        </div>
+
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-primary font-normal tracking-tight leading-[1.05] uppercase mb-4">
+          ABOUT BHĀVA
+        </h1>
+
+        <p class="font-serif text-2xl sm:text-3xl text-on-surface-variant font-normal leading-relaxed mb-6">
+          A research-oriented environmental intelligence platform investigating recorded invasive floral occurrence across Greater Bengaluru.
+        </p>
+
+        <div class="p-5 bg-surface-container-high border-l-4 border-secondary rounded shadow-sm">
+          <div class="font-mono text-xs text-secondary font-bold uppercase tracking-wider mb-1">
+            CORE MANDATE (PROBLEM STATEMENT 82)
+          </div>
+          <p class="font-serif text-lg text-primary italic leading-relaxed">
+            “Invasive Species Impact Study in a Local Ecosystem — Map the occurrence of a selected invasive species and compare ecological indicators in affected and less-affected areas.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PO MAPPING SECTION -->
+    <section class="py-12 border-b border-primary/15">
+      <div class="mb-6">
+        <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest">CURRICULUM ALIGNMENT</span>
+        <h2 class="font-serif text-3xl font-bold text-primary uppercase mt-1">
+          Program Outcomes (PO) Mapping
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <div class="font-mono text-xs font-bold text-secondary mb-2">PO 1</div>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">Engineering &amp; Scientific Knowledge</h3>
+          <p class="font-sans text-xs text-on-surface-variant leading-relaxed">
+            Application of mathematics, spatial gridding algorithms, and remote sensing principles ($\text{NDVI}$ surface reflectance calculation) to environmental monitoring.
+          </p>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <div class="font-mono text-xs font-bold text-secondary mb-2">PO 2</div>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">Problem Analysis</h3>
+          <p class="font-sans text-xs text-on-surface-variant leading-relaxed">
+            Formulation of spatial occurrence quantiles (High, Medium, Low) and rigorous reconciliation of citizen-science taxonomic classifications.
+          </p>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <div class="font-mono text-xs font-bold text-secondary mb-2">PO 4</div>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">Investigations of Complex Problems</h3>
+          <p class="font-sans text-xs text-on-surface-variant leading-relaxed">
+            Synthesis of heterogeneous datasets (275 community GPS records + Sentinel-2 multispectral rasters) without conflating correlation with ecological causation.
+          </p>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <div class="font-mono text-xs font-bold text-secondary mb-2">PO 10</div>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">Academic Communication</h3>
+          <p class="font-sans text-xs text-on-surface-variant leading-relaxed">
+            Clear editorial documentation, full provenance reporting, and interactive data visualization adhering to strict scientific transparency standards.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SDG MAPPING SECTION -->
+    <section class="py-12 border-b border-primary/15">
+      <div class="mb-6">
+        <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest">GLOBAL SUSTAINABILITY GOALS</span>
+        <h2 class="font-serif text-3xl font-bold text-primary uppercase mt-1">
+          UN Sustainable Development Goals (SDG)
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded flex gap-5 items-start">
+          <div class="w-16 h-16 rounded bg-emerald-800 text-white flex-shrink-0 flex flex-col items-center justify-center font-mono font-bold">
+            <span class="text-xs">SDG</span>
+            <span class="text-2xl leading-none">15</span>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-primary mb-1">Life on Land</h3>
+            <span class="font-mono text-xs text-secondary font-bold uppercase block mb-2">Target 15.8: Invasive Alien Species</span>
+            <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+              Provides reproducible computational infrastructure for mapping invasive species distribution (<span class="italic text-primary">Lantana camara</span>) and tracking habitat vulnerability across tropical urban and peri-urban scrub matrices.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded flex gap-5 items-start">
+          <div class="w-16 h-16 rounded bg-teal-800 text-white flex-shrink-0 flex flex-col items-center justify-center font-mono font-bold">
+            <span class="text-xs">SDG</span>
+            <span class="text-2xl leading-none">13</span>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-primary mb-1">Climate Action</h3>
+            <span class="font-mono text-xs text-secondary font-bold uppercase block mb-2">Target 13.1: Adaptive Capacity</span>
+            <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+              Observes seasonal canopy resilience and surface reflectance stability during severe Deccan Plateau pre-monsoon dry seasons using satellite benchmarks.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNOLOGY STACK -->
+    <section class="py-12 border-b border-primary/15">
+      <div class="mb-6">
+        <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest">SYSTEM ARCHITECTURE</span>
+        <h2 class="font-serif text-3xl font-bold text-primary uppercase mt-1">
+          Technology Stack
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 font-mono text-xs">
+        <div class="p-5 bg-surface-container rounded">
+          <span class="text-secondary font-bold block mb-1">BACKEND ENGINE</span>
+          <span class="font-serif text-lg font-bold text-primary block">Node.js + TypeScript</span>
+          <span class="text-[11px] text-on-surface-variant">Express REST API with full type safety &amp; modular controllers</span>
+        </div>
+
+        <div class="p-5 bg-surface-container rounded">
+          <span class="text-secondary font-bold block mb-1">GEOSPATIAL DATABASE</span>
+          <span class="font-serif text-lg font-bold text-primary block">MongoDB Atlas</span>
+          <span class="text-[11px] text-on-surface-variant">`bloomguard` database with 2dsphere spatial indexing &amp; aggregations</span>
+        </div>
+
+        <div class="p-5 bg-surface-container rounded">
+          <span class="text-secondary font-bold block mb-1">SATELLITE STREAMING</span>
+          <span class="font-serif text-lg font-bold text-primary block">geotiff.js + AWS STAC</span>
+          <span class="text-[11px] text-on-surface-variant">Cloud-Optimized GeoTIFF HTTP range-request ingestion</span>
+        </div>
+
+        <div class="p-5 bg-surface-container rounded">
+          <span class="text-secondary font-bold block mb-1">CARTOGRAPHY &amp; UI</span>
+          <span class="font-serif text-lg font-bold text-primary block">Leaflet + Tailwind</span>
+          <span class="text-[11px] text-on-surface-variant">Light botanical editorial design system with dark GIS map canvas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH PRINCIPLES & NON-EXAGGERATION PLEDGE -->
+    <section class="py-12 border-b border-primary/15">
+      <div class="bg-surface-container-lowest p-8 specimen-border rounded">
+        <h3 class="font-serif text-2xl font-bold text-primary mb-3 uppercase">Academic Integrity Statement</h3>
+        <p class="font-sans text-sm text-on-surface-variant leading-relaxed max-w-3xl mb-4">
+          BHĀVA is built to satisfy academic rigor without exaggerating findings or claiming unwarranted real-world impact. While the project provides verified computational mapping of 275 Lantana camara records and identifies a small dry-season NDVI difference (+0.0018), it does <strong class="text-primary font-semibold">not</strong> claim to have eradicated the species, proven irreversible habitat damage, or measured total ground biomass.
+        </p>
+        <span class="font-mono text-xs text-secondary font-bold uppercase">
+          Department of Environmental Studies &amp; Computer Science · 2024
+        </span>
+      </div>
+    </section>
+
+    <!-- NAVIGATION FOOTER -->
+    <section class="py-12 flex flex-wrap items-center justify-between gap-6">
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/" class="inline-flex items-center gap-2 px-5 py-3 bg-primary text-surface font-mono text-xs tracking-widest uppercase hover:bg-secondary transition-colors rounded shadow-sm">
+          <span>RETURN TO HOME</span>
+          <span class="material-symbols-outlined text-sm">home</span>
+        </a>
+        <a href="/explore" class="inline-flex items-center gap-2 px-5 py-3 bg-surface-container border border-primary/20 text-primary font-mono text-xs tracking-widest uppercase hover:bg-surface-variant transition-colors rounded">
+          <span>EXPLORE INTERACTIVE MAP</span>
+          <span class="material-symbols-outlined text-sm">map</span>
+        </a>
+      </div>
+
+      <div class="font-mono text-xs text-on-surface-variant text-right">
+        <span>BHĀVA OBSERVATORY · PROBLEM STATEMENT 82</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', () => {
+        drawer.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body>
+</html>

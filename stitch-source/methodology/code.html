@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Scientific Methodology &amp; Analytical Framework — BHĀVA Field Folio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #f2fced;
+        color: #151e15;
+      }
+    }
+    ::selection {
+      background-color: #ffdcc3;
+      color: #2f1500;
+    }
+    .paper-texture {
+      background-image: radial-gradient(#151e15 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+      opacity: 0.04;
+    }
+    .specimen-border {
+      border: 1px solid rgba(15, 39, 24, 0.15);
+    }
+    .flow-connector {
+      width: 2px;
+      height: 24px;
+      background: #914c00;
+      margin: 0 auto;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.9; }
+    }
+    .pulse-soft {
+      animation: pulseSoft 2.5s infinite ease-in-out;
+    }
+  </style>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#f2fced",
+            "surface-dim": "#d2ddcf",
+            "surface-bright": "#f2fced",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#ecf7e8",
+            "surface-container": "#e6f1e2",
+            "surface-container-high": "#e1ebdc",
+            "surface-container-highest": "#dbe6d7",
+            "on-surface": "#151e15",
+            "on-surface-variant": "#424843",
+            "primary": "#0f2718",
+            "primary-container": "#253d2c",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#8da892",
+            "secondary": "#914c00",
+            "secondary-container": "#fea04f",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#ffdcc3",
+            "on-secondary-fixed": "#2f1500",
+            "tertiary": "#002911",
+            "tertiary-fixed-dim": "#85d89b",
+            "outline": "#737972",
+            "outline-variant": "#c2c8c1",
+            "earth-brown": "#5a3e2b"
+          },
+          fontFamily: {
+            "serif": ["EB Garamond", "serif"],
+            "sans": ["\"Source Sans 3\"", "sans-serif"],
+            "mono": ["\"Courier Prime\"", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-sans text-on-surface antialiased relative min-h-screen">
+  <div class="fixed inset-0 paper-texture pointer-events-none z-0"></div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur border-b border-primary/10">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 group">
+        <span class="w-7 h-7 rounded bg-primary-container text-surface flex items-center justify-center font-serif text-base font-bold">भ</span>
+        <div class="flex items-baseline gap-2">
+          <span class="font-serif text-xl tracking-tight text-primary font-bold group-hover:text-secondary transition-colors">BHĀVA</span>
+          <span class="font-mono text-[10px] text-secondary tracking-widest uppercase hidden sm:inline">METHODOLOGY</span>
+        </div>
+      </a>
+
+      <!-- Clean Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-mono tracking-wider">
+        <a href="/" class="text-on-surface-variant hover:text-primary transition-colors">HOME</a>
+        <a href="/explore" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5">
+          <span>MAP</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+        </a>
+        <a href="/insights" class="text-on-surface-variant hover:text-primary transition-colors">INSIGHTS</a>
+        <a href="/ai-field-notes" class="text-on-surface-variant hover:text-primary transition-colors">AI NOTES</a>
+        <a href="/species" class="text-on-surface-variant hover:text-primary transition-colors">SPECIES</a>
+        <a href="/methodology" class="text-primary font-bold border-b border-primary pb-0.5">METHODOLOGY</a>
+        <a href="/data-transparency" class="text-on-surface-variant hover:text-primary transition-colors">TRANSPARENCY</a>
+        <a href="/about" class="text-on-surface-variant hover:text-primary transition-colors">ABOUT</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-1.5 text-primary rounded" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-xl">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-surface-container-low border-b border-primary/10 px-6 py-4 space-y-2 text-xs font-mono">
+      <a href="/" class="block py-1 text-on-surface-variant hover:text-primary">HOME</a>
+      <a href="/explore" class="block py-1 text-on-surface-variant hover:text-primary">EXPLORE MAP</a>
+      <a href="/insights" class="block py-1 text-on-surface-variant hover:text-primary">INSIGHTS</a>
+      <a href="/ai-field-notes" class="block py-1 text-on-surface-variant hover:text-primary">AI NOTES</a>
+      <a href="/species" class="block py-1 text-on-surface-variant hover:text-primary">SPECIES</a>
+      <a href="/methodology" class="block py-1 text-primary font-bold">METHODOLOGY</a>
+      <a href="/data-sources" class="block py-1 text-on-surface-variant hover:text-primary">DATA SOURCES</a>
+      <a href="/data-transparency" class="block py-1 text-on-surface-variant hover:text-primary">TRANSPARENCY</a>
+      <a href="/about" class="block py-1 text-on-surface-variant hover:text-primary">ABOUT</a>
+    </div>
+  </header>
+
+  <!-- MAIN EDITORIAL CONTENT -->
+  <main class="relative z-10 py-12 px-6 sm:px-10 lg:px-12 max-w-6xl mx-auto">
+
+    <!-- HERO SECTION -->
+    <section class="py-12 border-b border-primary/15">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 text-secondary mb-3 font-serif italic text-lg">
+          <span class="material-symbols-outlined text-sm">science</span>
+          <span>Computational Ecology &amp; Spatial Processing Protocol</span>
+        </div>
+
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-primary font-normal tracking-tight leading-[1.05] uppercase mb-4">
+          SCIENTIFIC METHODOLOGY
+        </h1>
+
+        <p class="font-serif text-2xl sm:text-3xl text-on-surface-variant font-normal leading-relaxed">
+          Step-by-step documentation of spatial gridding, occurrence classification, satellite surface reflectance extraction, and comparative analysis.
+        </p>
+      </div>
+    </section>
+
+    <!-- METHODOLOGY FLOW DIAGRAM -->
+    <section class="py-12 border-b border-primary/15">
+      <div class="mb-8">
+        <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest">WORKFLOW ARCHITECTURE</span>
+        <h2 class="font-serif text-3xl font-bold text-primary uppercase mt-1">
+          End-to-End Analytical Pipeline
+        </h2>
+      </div>
+
+      <div class="bg-surface-container-lowest p-8 lg:p-10 specimen-border rounded">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 text-center font-mono text-xs">
+          
+          <div class="p-4 bg-surface-container rounded flex flex-col justify-between">
+            <span class="text-secondary font-bold uppercase text-[10px] block mb-1">STAGE 1</span>
+            <span class="font-serif text-base font-bold text-primary block my-1">iNaturalist Query</span>
+            <span class="text-[10px] text-on-surface-variant">275 Raw GPS Points within Bengaluru BBox</span>
+          </div>
+
+          <div class="p-4 bg-surface-container rounded flex flex-col justify-between">
+            <span class="text-secondary font-bold uppercase text-[10px] block mb-1">STAGE 2</span>
+            <span class="font-serif text-base font-bold text-primary block my-1">Cartesian Gridding</span>
+            <span class="text-[10px] text-on-surface-variant">25 × 25 Matrix (625 Cells, ~4.8 km² each)</span>
+          </div>
+
+          <div class="p-4 bg-surface-container rounded flex flex-col justify-between">
+            <span class="text-secondary font-bold uppercase text-[10px] block mb-1">STAGE 3</span>
+            <span class="font-serif text-base font-bold text-primary block my-1">Occurrence Cohorts</span>
+            <span class="text-[10px] text-on-surface-variant">HIGH (28) · MED (17) · LOW (69) · NO_OBS (511)</span>
+          </div>
+
+          <div class="p-4 bg-surface-container rounded flex flex-col justify-between">
+            <span class="text-secondary font-bold uppercase text-[10px] block mb-1">STAGE 4</span>
+            <span class="font-serif text-base font-bold text-primary block my-1">Sentinel-2 Ingestion</span>
+            <span class="text-[10px] text-on-surface-variant">Red (B04), NIR (B08), &amp; SCL overviews streamed</span>
+          </div>
+
+          <div class="p-4 bg-surface-container-low rounded border border-secondary/30 flex flex-col justify-between">
+            <span class="text-secondary font-bold uppercase text-[10px] block mb-1">STAGE 5</span>
+            <span class="font-serif text-base font-bold text-secondary block my-1">Comparative Insights</span>
+            <span class="text-[10px] text-primary font-bold">NDVI Delta: +0.0018 (Small Association)</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAILED 15-POINT METHODOLOGICAL EXPLANATIONS -->
+    <section class="py-12 border-b border-primary/15 space-y-12">
+      
+      <!-- 1 to 3 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <span class="font-mono text-xs font-bold text-secondary uppercase block mb-1">01 · PROBLEM STATEMENT</span>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">EVS Problem Statement 82</h3>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+            Mandates mapping the spatial occurrence of a selected invasive plant species within a local ecosystem and comparing ecological indicators between affected and less-affected areas.
+          </p>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <span class="font-mono text-xs font-bold text-secondary uppercase block mb-1">02 · STUDY AREA BOUNDING BOX</span>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">Greater Bengaluru Domain</h3>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+            Covers South 12.75°N, West 77.35°E, North 13.25°N, East 77.85°E ($55.5\text{ km} \times 54.2\text{ km} \approx 3,000\text{ km}^2$), spanning urban Bengaluru, wetlands, peri-urban scrub, and Bannerghatta fringes.
+          </p>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <span class="font-mono text-xs font-bold text-secondary uppercase block mb-1">03 · SPECIES SELECTION</span>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">Lantana camara (Verbenaceae)</h3>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+            Selected for its high ecological prominence across South Asia, rapid canopy colonization, thorny thicket formation, and recognized invasive status (Taxon ID: 50333).
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 to 6 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <span class="font-mono text-xs font-bold text-secondary uppercase block mb-1">04 · OBSERVATION ACQUISITION</span>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">Public iNaturalist Sync</h3>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+            Retrieved via automated REST queries to iNaturalist v1. Every observation possesses verified latitude, longitude, timestamp, and community/research-grade voucher confirmation.
+          </p>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <span class="font-mono text-xs font-bold text-secondary uppercase block mb-1">05 · DATA AUDIT &amp; CLEANING</span>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">Coordinate &amp; Quality Audit</h3>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+            Eliminated duplicates, validated non-zero coordinates, ensured 100% compliance with study bounding box. Exactly 275 of 275 records were validated with zero exclusions.
+          </p>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <span class="font-mono text-xs font-bold text-secondary uppercase block mb-1">06 · TAXON RECONCILIATION</span>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">275 vs 273 Discrepancy Resolved</h3>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+            Audit revealed 273 records categorized at species rank (Taxon 50333) and 2 records under accepted infraspecific subspecies <span class="italic text-primary">Lantana camara aculeata</span> (Taxon 136410; IDs 91836000 &amp; 47720802). Both are included for 100% completeness.
+          </p>
+        </div>
+      </div>
+
+      <!-- 7 to 9 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <span class="font-mono text-xs font-bold text-secondary uppercase block mb-1">07 · CARTESIAN GRID MATRIX</span>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">25 × 25 Spatial Mesh (625 Cells)</h3>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+            Grid divides the bounding box into uniform $0.02^\circ \times 0.02^\circ$ cells ($\sim 2.21\text{ km} \times 2.17\text{ km} = 4.797\text{ km}^2$ per cell), providing stable spatial sampling units labeled `BLR-Rxx-Cxx`.
+          </p>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <span class="font-mono text-xs font-bold text-secondary uppercase block mb-1">08 · OCCURRENCE CLASSIFICATION</span>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">Quantile Thresholding</h3>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+            Cells partitioned deterministically: <strong>HIGH</strong> ($\ge 3$ obs, $n=28$), <strong>MEDIUM</strong> ($= 2$ obs, $n=17$), <strong>LOW</strong> ($= 1$ obs, $n=69$), and <strong>NO_OBSERVATIONS</strong> ($n=511$). No-record cells are never labeled LOW.
+          </p>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <span class="font-mono text-xs font-bold text-secondary uppercase block mb-1">09 · SATELLITE REFLECTANCE</span>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">Copernicus Sentinel-2 Level-2A</h3>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+            Cloud-free dry-season benchmark scene `S2A_T43PGQ_20240328T051856_L2A` (0.35% cloud cover) ingested via AWS STAC COGs. Cell coordinates projected to UTM Zone 43N ($EPSG:32643$).
+          </p>
+        </div>
+      </div>
+
+      <!-- 10 to 12 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <span class="font-mono text-xs font-bold text-secondary uppercase block mb-1">10 · VEGETATION INDEX (NDVI)</span>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">$\text{NDVI} = \frac{\text{NIR} - \text{Red}}{\text{NIR} + \text{Red}}$</h3>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+            Computed across B04 (Red, 665nm) and B08 (NIR, 842nm). Raster overview cells sample $\sim 870$ valid pixels per grid cell to calculate the arithmetic mean NDVI per cell.
+          </p>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <span class="font-mono text-xs font-bold text-secondary uppercase block mb-1">11 · SCENE CLASSIFICATION (SCL)</span>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">Scene Classification Composition</h3>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+            Derived from Sentinel-2 SCL band. Class 4 = Vegetation, Class 5 = Bare Soil / Non-Vegetated, Class 6 = Water. Clarified as satellite scene classification, not a dedicated land-cover product.
+          </p>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <span class="font-mono text-xs font-bold text-secondary uppercase block mb-1">12 · HIGH VS LOW COMPARISON</span>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">Cohort Statistical Contrasts</h3>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+            Calculated mean, median, min, max across HIGH ($n=28$) and LOW ($n=69$). Observed NDVI difference is $+0.0018$ (0.1814 vs 0.1796), an observed association of $+1.0\%$.
+          </p>
+        </div>
+      </div>
+
+      <!-- 13 to 15 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <span class="font-mono text-xs font-bold text-secondary uppercase block mb-1">13 · SCIENTIFIC INTERPRETATION</span>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">Non-Causal Formulation</h3>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+            Observed numerical difference is small (+0.0018) and reflects spatial overlap in public records. Never described as an effect, impact, cause, or proof of Lantana preference.
+          </p>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <span class="font-mono text-xs font-bold text-secondary uppercase block mb-1">14 · TRANSPARENT CAVEATS</span>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">4 Epistemological Principles</h3>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+            Mandatory inclusion of sampling bias disclaimers, non-detection vs absence, non-causality of observational correlations, and satellite sensor resolution bounds.
+          </p>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded">
+          <span class="font-mono text-xs font-bold text-secondary uppercase block mb-1">15 · OPEN REPRODUCIBILITY</span>
+          <h3 class="font-serif text-xl font-bold text-primary mb-2">Deterministic Verification Suite</h3>
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+            Reproducible via `node scripts/verify_all.js`. All spatial computations run deterministically from raw data with zero synthetic mocks or unseeded values.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- EPISTEMOLOGICAL DISTINCTION TABLE -->
+    <section class="py-12 border-b border-primary/15">
+      <div class="mb-6">
+        <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest">EPISTEMOLOGICAL RIGOR</span>
+        <h2 class="font-serif text-3xl font-bold text-primary uppercase">
+          Distinguishing Data Levels
+        </h2>
+      </div>
+
+      <div class="bg-surface-container-lowest p-6 specimen-border rounded overflow-x-auto">
+        <table class="w-full font-mono text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b border-primary/20 text-secondary uppercase font-bold">
+              <th class="py-3 px-4">Level</th>
+              <th class="py-3 px-4">Definition</th>
+              <th class="py-3 px-4">Examples in Study</th>
+              <th class="py-3 px-4">Epistemic Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-primary/10">
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-primary">Observed Data</td>
+              <td class="py-3.5 px-4">Direct empirical measurements recorded by sensors or field observers</td>
+              <td class="py-3.5 px-4">275 GPS points, dates, B04/B08 surface reflectances</td>
+              <td class="py-3.5 px-4 text-green-800 font-bold">Empirical Record</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-primary">Derived Metrics</td>
+              <td class="py-3.5 px-4">Mathematical aggregations calculated from raw observations</td>
+              <td class="py-3.5 px-4">Cell NDVI (0.1814), SCL composition %, occurrence cohorts</td>
+              <td class="py-3.5 px-4 text-secondary font-bold">Deterministic Calculation</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-bold text-primary">Interpretation</td>
+              <td class="py-3.5 px-4">Ecological reasoning constrained by empirical limits</td>
+              <td class="py-3.5 px-4">Observed dry-season association, Deccan scrub phenology</td>
+              <td class="py-3.5 px-4 text-primary font-bold">Cautious Hypothesis</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- NAVIGATION FOOTER -->
+    <section class="py-12 flex flex-wrap items-center justify-between gap-6">
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/data-transparency" class="inline-flex items-center gap-2 px-5 py-3 bg-primary text-surface font-mono text-xs tracking-widest uppercase hover:bg-secondary transition-colors rounded shadow-sm">
+          <span>VIEW DATA AUDIT LEDGER</span>
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+        <a href="/insights" class="inline-flex items-center gap-2 px-5 py-3 bg-surface-container border border-primary/20 text-primary font-mono text-xs tracking-widest uppercase hover:bg-surface-variant transition-colors rounded">
+          <span>READ ECOLOGICAL INSIGHTS</span>
+          <span class="material-symbols-outlined text-sm">menu_book</span>
+        </a>
+      </div>
+
+      <div class="font-mono text-xs text-on-surface-variant text-right">
+        <span>BHĀVA OBSERVATORY · PROBLEM STATEMENT 82</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', () => {
+        drawer.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body>
+</html>

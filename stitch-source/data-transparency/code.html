@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Data Transparency &amp; Reconciliation Audit — BHĀVA Field Folio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #f2fced;
+        color: #151e15;
+      }
+    }
+    ::selection {
+      background-color: #ffdcc3;
+      color: #2f1500;
+    }
+    .paper-texture {
+      background-image: radial-gradient(#151e15 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+      opacity: 0.04;
+    }
+    .specimen-border {
+      border: 1px solid rgba(15, 39, 24, 0.15);
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.9; }
+    }
+    .pulse-soft {
+      animation: pulseSoft 2.5s infinite ease-in-out;
+    }
+  </style>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#f2fced",
+            "surface-dim": "#d2ddcf",
+            "surface-bright": "#f2fced",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#ecf7e8",
+            "surface-container": "#e6f1e2",
+            "surface-container-high": "#e1ebdc",
+            "surface-container-highest": "#dbe6d7",
+            "on-surface": "#151e15",
+            "on-surface-variant": "#424843",
+            "primary": "#0f2718",
+            "primary-container": "#253d2c",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#8da892",
+            "secondary": "#914c00",
+            "secondary-container": "#fea04f",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#ffdcc3",
+            "on-secondary-fixed": "#2f1500",
+            "tertiary": "#002911",
+            "tertiary-fixed-dim": "#85d89b",
+            "outline": "#737972",
+            "outline-variant": "#c2c8c1",
+            "earth-brown": "#5a3e2b"
+          },
+          fontFamily: {
+            "serif": ["EB Garamond", "serif"],
+            "sans": ["\"Source Sans 3\"", "sans-serif"],
+            "mono": ["\"Courier Prime\"", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-sans text-on-surface antialiased relative min-h-screen">
+  <div class="fixed inset-0 paper-texture pointer-events-none z-0"></div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur border-b border-primary/10">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 group">
+        <span class="w-7 h-7 rounded bg-primary-container text-surface flex items-center justify-center font-serif text-base font-bold">भ</span>
+        <div class="flex items-baseline gap-2">
+          <span class="font-serif text-xl tracking-tight text-primary font-bold group-hover:text-secondary transition-colors">BHĀVA</span>
+          <span class="font-mono text-[10px] text-secondary tracking-widest uppercase hidden sm:inline">TRANSPARENCY</span>
+        </div>
+      </a>
+
+      <!-- Clean Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-mono tracking-wider">
+        <a href="/" class="text-on-surface-variant hover:text-primary transition-colors">HOME</a>
+        <a href="/explore" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5">
+          <span>MAP</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+        </a>
+        <a href="/insights" class="text-on-surface-variant hover:text-primary transition-colors">INSIGHTS</a>
+        <a href="/ai-field-notes" class="text-on-surface-variant hover:text-primary transition-colors">AI NOTES</a>
+        <a href="/species" class="text-on-surface-variant hover:text-primary transition-colors">SPECIES</a>
+        <a href="/methodology" class="text-on-surface-variant hover:text-primary transition-colors">METHODOLOGY</a>
+        <a href="/data-transparency" class="text-primary font-bold border-b border-primary pb-0.5">TRANSPARENCY</a>
+        <a href="/about" class="text-on-surface-variant hover:text-primary transition-colors">ABOUT</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-1.5 text-primary rounded" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-xl">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-surface-container-low border-b border-primary/10 px-6 py-4 space-y-2 text-xs font-mono">
+      <a href="/" class="block py-1 text-on-surface-variant hover:text-primary">HOME</a>
+      <a href="/explore" class="block py-1 text-on-surface-variant hover:text-primary">EXPLORE MAP</a>
+      <a href="/insights" class="block py-1 text-on-surface-variant hover:text-primary">INSIGHTS</a>
+      <a href="/ai-field-notes" class="block py-1 text-on-surface-variant hover:text-primary">AI NOTES</a>
+      <a href="/species" class="block py-1 text-on-surface-variant hover:text-primary">SPECIES</a>
+      <a href="/methodology" class="block py-1 text-on-surface-variant hover:text-primary">METHODOLOGY</a>
+      <a href="/data-sources" class="block py-1 text-on-surface-variant hover:text-primary">DATA SOURCES</a>
+      <a href="/data-transparency" class="block py-1 text-primary font-bold">TRANSPARENCY</a>
+      <a href="/about" class="block py-1 text-on-surface-variant hover:text-primary">ABOUT</a>
+    </div>
+  </header>
+
+  <!-- MAIN EDITORIAL CONTENT -->
+  <main class="relative z-10 py-12 px-6 sm:px-10 lg:px-12 max-w-6xl mx-auto">
+
+    <!-- HERO -->
+    <section class="py-12 border-b border-primary/15">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 text-secondary mb-3 font-serif italic text-lg">
+          <span class="material-symbols-outlined text-sm">fact_check</span>
+          <span>Full Public Reproducibility &amp; Pipeline Audit</span>
+        </div>
+
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-primary font-normal tracking-tight leading-[1.05] uppercase mb-4">
+          DATA TRANSPARENCY
+        </h1>
+
+        <p class="font-serif text-2xl sm:text-3xl text-on-surface-variant font-normal leading-relaxed">
+          Full public accounting of observation reconciliation, spatial grid assignments, satellite indices, and schema definitions.
+        </p>
+      </div>
+    </section>
+
+    <!-- 1. DATASET COUNTS SUMMARY CARDS -->
+    <section class="py-12 border-b border-primary/15">
+      <div class="mb-6">
+        <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest">VERIFIED QUANTITIES</span>
+        <h2 class="font-serif text-3xl font-bold text-primary uppercase mt-1">
+          Dataset Inventory &amp; Reconciliation
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 font-mono text-xs">
+        <div class="p-4 bg-surface-container-lowest specimen-border rounded">
+          <span class="text-on-surface-variant uppercase text-[10px] block mb-1">RAW INATURALIST</span>
+          <span class="font-serif text-3xl font-bold text-primary block">275</span>
+          <span class="text-[10px] text-outline">Species + Infraspecies</span>
+        </div>
+
+        <div class="p-4 bg-surface-container-lowest specimen-border rounded">
+          <span class="text-on-surface-variant uppercase text-[10px] block mb-1">IN MONGODB</span>
+          <span class="font-serif text-3xl font-bold text-primary block">275</span>
+          <span class="text-[10px] text-outline">Collection: observations</span>
+        </div>
+
+        <div class="p-4 bg-surface-container-lowest specimen-border rounded">
+          <span class="text-on-surface-variant uppercase text-[10px] block mb-1">VALID GPS</span>
+          <span class="font-serif text-3xl font-bold text-primary block">275</span>
+          <span class="text-[10px] text-outline">0 Missing Coordinates</span>
+        </div>
+
+        <div class="p-4 bg-surface-container-lowest specimen-border rounded">
+          <span class="text-on-surface-variant uppercase text-[10px] block mb-1">INSIDE BBOX</span>
+          <span class="font-serif text-3xl font-bold text-primary block">275</span>
+          <span class="text-[10px] text-outline">100% In Greater BLR</span>
+        </div>
+
+        <div class="p-4 bg-surface-container-lowest specimen-border rounded">
+          <span class="text-on-surface-variant uppercase text-[10px] block mb-1">DUPLICATES</span>
+          <span class="font-serif text-3xl font-bold text-secondary block">0</span>
+          <span class="text-[10px] text-outline">Unique Observation IDs</span>
+        </div>
+
+        <div class="p-4 bg-surface-container-lowest specimen-border rounded">
+          <span class="text-on-surface-variant uppercase text-[10px] block mb-1">DISCREPANCY</span>
+          <span class="font-serif text-3xl font-bold text-primary block">0</span>
+          <span class="text-[10px] text-outline">Exact Reconciliation</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RECONCILIATION TABLE -->
+    <section class="py-12 border-b border-primary/15">
+      <div class="mb-6">
+        <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest">COMPLETE TRACEABILITY</span>
+        <h2 class="font-serif text-3xl font-bold text-primary uppercase mt-1">
+          275 vs 273 Discrepancy Resolution
+        </h2>
+      </div>
+
+      <div class="bg-surface-container-lowest p-6 specimen-border rounded overflow-x-auto mb-8">
+        <table class="w-full font-mono text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b border-primary/20 text-secondary uppercase font-bold">
+              <th class="py-3 px-4">Taxonomic Rank</th>
+              <th class="py-3 px-4">Scientific Name</th>
+              <th class="py-3 px-4">Taxon ID</th>
+              <th class="py-3 px-4">Verified Count</th>
+              <th class="py-3 px-4">In BBox?</th>
+              <th class="py-3 px-4">Assigned to Grid?</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-primary/10">
+            <tr>
+              <td class="py-3 px-4 font-bold text-primary">Species</td>
+              <td class="py-3 px-4 italic text-primary">Lantana camara</td>
+              <td class="py-3 px-4">50333</td>
+              <td class="py-3 px-4 font-bold">273</td>
+              <td class="py-3 px-4 text-green-800 font-bold">Yes (273/273)</td>
+              <td class="py-3 px-4 text-green-800 font-bold">Yes (273/273)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-bold text-secondary">Subspecies</td>
+              <td class="py-3 px-4 italic text-secondary">Lantana camara aculeata</td>
+              <td class="py-3 px-4">136410</td>
+              <td class="py-3 px-4 font-bold">2</td>
+              <td class="py-3 px-4 text-green-800 font-bold">Yes (2/2)</td>
+              <td class="py-3 px-4 text-green-800 font-bold">Yes (2/2)</td>
+            </tr>
+            <tr class="bg-surface-container font-bold text-primary">
+              <td class="py-3 px-4 uppercase" colspan="3">Total Reconciled Dataset</td>
+              <td class="py-3 px-4 text-sm">275</td>
+              <td class="py-3 px-4 text-green-800">100% (275/275)</td>
+              <td class="py-3 px-4 text-green-800">100% (275/275)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="p-4 bg-surface-container-high border-l-4 border-secondary rounded font-sans text-sm text-on-surface-variant leading-relaxed">
+        <strong class="font-bold text-primary uppercase font-mono block mb-1">Resolution Audit Finding:</strong>
+        The initial query retrieved 273 records classified at species rank and 2 recognized infraspecific subspecies observations (iNaturalist IDs `91836000` and `47720802`). Both are taxonomically verified, geographically inside Greater Bengaluru, and assigned to cells `BLR-R14-C12` and `BLR-R11-C13`. Total analytical observations = <strong>275</strong>.
+      </div>
+    </section>
+
+    <!-- 3. SPATIAL & SATELLITE AUDIT METRICS -->
+    <section class="py-12 border-b border-primary/15">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <div class="bg-surface-container-lowest p-6 specimen-border rounded">
+          <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest block mb-1">SPATIAL GRID AUDIT</span>
+          <h3 class="font-serif text-2xl font-bold text-primary mb-4">625 Grid Cells Breakdown</h3>
+          <ul class="space-y-3 font-mono text-xs">
+            <li class="flex justify-between pb-2 border-b border-primary/10">
+              <span class="text-on-surface-variant">TOTAL MATRIX</span>
+              <span class="font-bold text-primary">625 cells (25 × 25)</span>
+            </li>
+            <li class="flex justify-between pb-2 border-b border-primary/10">
+              <span class="text-on-surface-variant">CELLS WITH OBSERVATIONS</span>
+              <span class="font-bold text-secondary">114 cells (18.24%)</span>
+            </li>
+            <li class="flex justify-between pb-2 border-b border-primary/10">
+              <span class="text-on-surface-variant">NO RECORDED OBSERVATIONS</span>
+              <span class="font-bold text-earth-brown">511 cells (81.76%)</span>
+            </li>
+            <li class="flex justify-between pb-2 border-b border-primary/10">
+              <span class="text-on-surface-variant">HIGH OCCURRENCE COHORT</span>
+              <span class="font-bold text-secondary">28 cells (172 obs)</span>
+            </li>
+            <li class="flex justify-between pb-2 border-b border-primary/10">
+              <span class="text-on-surface-variant">MEDIUM OCCURRENCE COHORT</span>
+              <span class="font-bold text-primary">17 cells (34 obs)</span>
+            </li>
+            <li class="flex justify-between">
+              <span class="text-on-surface-variant">LOW OCCURRENCE COHORT</span>
+              <span class="font-bold text-primary">69 cells (69 obs)</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-surface-container-lowest p-6 specimen-border rounded">
+          <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest block mb-1">ENVIRONMENTAL AUDIT</span>
+          <h3 class="font-serif text-2xl font-bold text-primary mb-4">Copernicus Sentinel-2 Audit</h3>
+          <ul class="space-y-3 font-mono text-xs">
+            <li class="flex justify-between pb-2 border-b border-primary/10">
+              <span class="text-on-surface-variant">PROCESSED CELLS</span>
+              <span class="font-bold text-primary">625 / 625 (100% Coverage)</span>
+            </li>
+            <li class="flex justify-between pb-2 border-b border-primary/10">
+              <span class="text-on-surface-variant">MISSING CELL DATA</span>
+              <span class="font-bold text-green-800">0 Cells (0.0% Missing)</span>
+            </li>
+            <li class="flex justify-between pb-2 border-b border-primary/10">
+              <span class="text-on-surface-variant">SCENE IDENTIFIER</span>
+              <span class="font-bold text-primary break-all">S2A_T43PGQ_20240328T051856_L2A</span>
+            </li>
+            <li class="flex justify-between pb-2 border-b border-primary/10">
+              <span class="text-on-surface-variant">SCENE CLOUD COVER</span>
+              <span class="font-bold text-primary">0.35% (Dry Season Benchmark)</span>
+            </li>
+            <li class="flex justify-between pb-2 border-b border-primary/10">
+              <span class="text-on-surface-variant">HIGH COHORT MEAN NDVI</span>
+              <span class="font-bold text-secondary">0.1814 (n=28)</span>
+            </li>
+            <li class="flex justify-between">
+              <span class="text-on-surface-variant">LOW COHORT MEAN NDVI</span>
+              <span class="font-bold text-primary">0.1796 (n=69)</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. ENDPOINTS & SECURITY AUDIT -->
+    <section class="py-12 border-b border-primary/15">
+      <div class="mb-6">
+        <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest">SYSTEM ARCHITECTURE</span>
+        <h2 class="font-serif text-3xl font-bold text-primary uppercase mt-1">
+          Public REST API Catalogue
+        </h2>
+      </div>
+
+      <div class="bg-surface-container-lowest p-6 specimen-border rounded overflow-x-auto mb-6">
+        <table class="w-full font-mono text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b border-primary/20 text-secondary uppercase font-bold">
+              <th class="py-2.5 px-4">Method</th>
+              <th class="py-2.5 px-4">Endpoint</th>
+              <th class="py-2.5 px-4">Payload Summary</th>
+              <th class="py-2.5 px-4">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-primary/10">
+            <tr>
+              <td class="py-2.5 px-4 font-bold text-blue-700">GET</td>
+              <td class="py-2.5 px-4 font-bold text-primary">/api/stats</td>
+              <td class="py-2.5 px-4">Platform counts: 275 observations, species summary</td>
+              <td class="py-2.5 px-4 text-green-800 font-bold">Active (HTTP 200)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-bold text-blue-700">GET</td>
+              <td class="py-2.5 px-4 font-bold text-primary">/api/species</td>
+              <td class="py-2.5 px-4">Species metadata: Lantana camara (Taxon 50333)</td>
+              <td class="py-2.5 px-4 text-green-800 font-bold">Active (HTTP 200)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-bold text-blue-700">GET</td>
+              <td class="py-2.5 px-4 font-bold text-primary">/api/observations</td>
+              <td class="py-2.5 px-4">Paginated observation records with coordinates</td>
+              <td class="py-2.5 px-4 text-green-800 font-bold">Active (HTTP 200)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-bold text-blue-700">GET</td>
+              <td class="py-2.5 px-4 font-bold text-primary">/api/map/observations</td>
+              <td class="py-2.5 px-4">Cartographic lightweight feed for all 275 points</td>
+              <td class="py-2.5 px-4 text-green-800 font-bold">Active (HTTP 200)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-bold text-blue-700">GET</td>
+              <td class="py-2.5 px-4 font-bold text-primary">/api/analysis/spatial-occurrence</td>
+              <td class="py-2.5 px-4">Complete 625-cell geometries and density metrics</td>
+              <td class="py-2.5 px-4 text-green-800 font-bold">Active (HTTP 200)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-bold text-blue-700">GET</td>
+              <td class="py-2.5 px-4 font-bold text-primary">/api/insights/ecological-comparison</td>
+              <td class="py-2.5 px-4">High vs Low NDVI &amp; SCL stats with scientific limitations</td>
+              <td class="py-2.5 px-4 text-green-800 font-bold">Active (HTTP 200)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 font-bold text-blue-700">GET</td>
+              <td class="py-2.5 px-4 font-bold text-primary">/api/insights/ai-field-notes</td>
+              <td class="py-2.5 px-4">Evidence-grounded deterministic field synthesis</td>
+              <td class="py-2.5 px-4 text-green-800 font-bold">Active (HTTP 200)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="p-4 bg-surface-container border border-primary/10 rounded font-mono text-xs text-on-surface-variant">
+        <strong class="text-primary uppercase font-bold block mb-1">Security Audit Confirmation:</strong>
+        No database URIs, Atlas credentials, API keys, or private tokens are embedded in frontend client bundles. All external communications to MongoDB Atlas and AWS Open Data occur strictly server-side.
+      </div>
+    </section>
+
+    <!-- NAVIGATION FOOTER -->
+    <section class="py-12 flex flex-wrap items-center justify-between gap-6">
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/about" class="inline-flex items-center gap-2 px-5 py-3 bg-primary text-surface font-mono text-xs tracking-widest uppercase hover:bg-secondary transition-colors rounded shadow-sm">
+          <span>ABOUT PROJECT BHĀVA</span>
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+        <a href="/methodology" class="inline-flex items-center gap-2 px-5 py-3 bg-surface-container border border-primary/20 text-primary font-mono text-xs tracking-widest uppercase hover:bg-surface-variant transition-colors rounded">
+          <span>METHODOLOGY DETAILS</span>
+          <span class="material-symbols-outlined text-sm">science</span>
+        </a>
+      </div>
+
+      <div class="font-mono text-xs text-on-surface-variant text-right">
+        <span>BHĀVA OBSERVATORY · PROBLEM STATEMENT 82</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', () => {
+        drawer.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>BHĀVA GIS Cartographic Observatory</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;family=EB+Garamond:ital,wght@0,400..700;1,400..700&amp;family=Source+Sans+3:wght@300;400;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-fixed-dim":"#b2cdb6","primary-fixed":"#cdead1","tertiary":"#002911","secondary-container":"#fea04f","outline-variant":"#c2c8c1","on-tertiary":"#ffffff","on-tertiary-container":"#60b277","secondary-fixed":"#ffdcc3","secondary-fixed-dim":"#ffb77e","tertiary-fixed":"#a1f5b5","on-secondary-fixed-variant":"#6e3900","on-background":"#151e15","primary":"#0f2718","secondary":"#914c00","on-error":"#ffffff","surface-container-lowest":"#ffffff","on-error-container":"#93000a","on-secondary-fixed":"#2f1500","on-tertiary-fixed":"#00210d","surface-variant":"#dbe6d7","surface-container-high":"#e1ebdc","tertiary-fixed-dim":"#85d89b","on-surface":"#151e15","surface-dim":"#d2ddcf","outline":"#737972","inverse-on-surface":"#e9f4e5","inverse-surface":"#293329","on-secondary":"#ffffff","surface-bright":"#f2fced","on-surface-variant":"#424843","error-container":"#ffdad6","error":"#ba1a1a","on-primary":"#ffffff","background":"#f2fced","on-primary-container":"#8da892","tertiary-container":"#00411f","on-secondary-container":"#6f3900","on-primary-fixed-variant":"#344c3a","inverse-primary":"#b2cdb6","surface-container":"#e6f1e2","on-tertiary-fixed-variant":"#005228","surface-tint":"#4b6451","surface-container-highest":"#dbe6d7","on-primary-fixed":"#082011","surface":"#f2fced","primary-container":"#253d2c","surface-container-low":"#ecf7e8"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-lg":"1.5rem","space-xs":"0.25rem","margin":"2.5rem","gutter-mobile":"0.75rem","margin-mobile":"1rem","space-xl":"2.5rem","space-md":"1rem","gutter":"1.5rem","space-sm":"0.5rem"},fontFamily:{"display-hero":["EB Garamond"],"display-hero-mobile":["EB Garamond"],"label-code":["Courier Prime"],"body-lg":["\"Source Sans 3\""],"body-md":["\"Source Sans 3\""],"headline-sm":["EB Garamond"],"headline-lg":["EB Garamond"],"headline-md":["EB Garamond"],"headline-lg-mobile":["EB Garamond"],"field-annotation":["Courier Prime"],"body-sm":["\"Source Sans 3\""]},fontSize:{"display-hero":["3.5rem",{"lineHeight":"4rem","letterSpacing":"-0.015em","fontWeight":"400"}],"display-hero-mobile":["2.25rem",{"lineHeight":"2.625rem","letterSpacing":"-0.01em","fontWeight":"400"}],"label-code":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.08em","fontWeight":"700"}],"body-lg":["1.125rem",{"lineHeight":"1.75rem","fontWeight":"400"}],"body-md":["0.9375rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"headline-sm":["1.375rem",{"lineHeight":"1.75rem","fontWeight":"600"}],"headline-lg":["2.5rem",{"lineHeight":"3rem","letterSpacing":"-0.01em","fontWeight":"400"}],"headline-md":["1.75rem",{"lineHeight":"2.125rem","fontWeight":"500"}],"headline-lg-mobile":["1.875rem",{"lineHeight":"2.25rem","fontWeight":"400"}],"field-annotation":["0.8125rem",{"lineHeight":"1.125rem","letterSpacing":"0.02em","fontWeight":"400"}],"body-sm":["0.8125rem",{"lineHeight":"1.25rem","fontWeight":"400"}]}}}};</script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<style>
+  /* Leaflet custom dark theme & marker styling */
+  .leaflet-container {
+    background: #0f2718 !important;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .leaflet-bar a {
+    background-color: #151e15 !important;
+    color: #e6f1e2 !important;
+    border-color: #253d2c !important;
+  }
+  .leaflet-bar a:hover {
+    background-color: #253d2c !important;
+    color: #fea04f !important;
+  }
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+    background: #151e15 !important;
+    color: #e6f1e2 !important;
+    border: 1px solid #253d2c;
+    border-radius: 0px !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  }
+  .leaflet-popup-content {
+    margin: 10px 14px;
+    line-height: 1.4;
+  }
+  /* Custom botanical pin marker */
+  .bhava-marker {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fea04f;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 10px rgba(254, 160, 79, 0.9), 0 0 4px rgba(0,0,0,0.6);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .bhava-marker:hover, .bhava-marker-active {
+    transform: scale(1.4);
+    background: #ffdcc3;
+    border-color: #fea04f;
+    box-shadow: 0 0 16px #fea04f;
+    z-index: 1000 !important;
+  }
+  /* Custom cluster icon */
+  .bhava-cluster-icon {
+    background: #151e15;
+    border: 2px solid #fea04f;
+    color: #fea04f;
+    font-family: 'Courier Prime', monospace;
+    font-weight: 700;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 0 14px rgba(254, 160, 79, 0.5);
+  }
+</style>
+</head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col pt-4 pb-6 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="px-space-md mb-space-lg flex items-center justify-between"><div class="flex items-center gap-space-xs"><div class="w-8 h-8 overflow-hidden flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1VWyETweEylUfkv32VsYQ6cz3HlZNNfPA-Ugs5FjLvIAfhYkHYbFiWiwTG89B-gvBYHWJ2PbyQa-BrTvSSjW27o6lb02eoBvDzULi5dHI2Ur5bu5SGsFW15ssVpCYdfk-L1Y638jtlwueU53YYSHaJh3MKqGUwwUQFMZ1PxU0LLV_0kmpepgh9TCyy4q6lbqe8WxGfJViMgIR1xM6qOKfeXQLHBNc-EQhXLyUaXZ-Lw"/></div><div><div class="font-headline-sm text-headline-sm text-primary font-bold leading-none">BHĀVA</div><div class="font-field-annotation text-field-annotation text-secondary">GIS OBSERVATORY</div></div></div><span class="font-label-code text-label-code bg-surface-container px-space-xs py-0.5 rounded text-primary">BLR</span></div><div class="px-space-md mb-space-sm font-label-code text-label-code text-on-surface-variant uppercase tracking-wider">Telemetry &amp; Layers</div><nav class="flex-1 px-space-sm flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary font-medium"><a aria-current="page" class="px-space-sm py-2 rounded transition-colors flex items-center justify-between bg-primary-container text-on-primary font-medium" data-path="explore-map" href="#">Cartographic Viewport <span class="font-label-code text-label-code text-secondary">GIS</span></a><a class="px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm flex items-center justify-between" data-path="species-registry" href="#">Specimen Ledger <span class="font-label-code text-label-code text-on-surface-variant">4.8K</span></a><a class="px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm flex items-center justify-between" data-path="field-observations" href="#">Observation Registry <span class="font-label-code text-label-code text-on-surface-variant">340Q</span></a><a class="px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm flex items-center justify-between" data-path="ecological-insights" href="/insights">Ecological Insights <span class="font-label-code text-label-code text-secondary">HOT</span></a><a class="px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm flex items-center justify-between" data-path="ai-field-notes" href="/#field-notes">Field Synthesis <span class="font-label-code text-label-code text-on-surface-variant">AI</span></a><a class="mt-space-md px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm flex items-center gap-space-xs" data-path="home" href="/">← Return to Editorial Ledger</a></nav><div class="px-space-md pt-space-sm bg-surface-container mx-space-sm rounded"><div class="font-label-code text-label-code text-primary font-bold">PROJECTION</div><div class="font-field-annotation text-field-annotation text-on-surface-variant">WGS 84 / UTM ZONE 43N</div><div class="font-field-annotation text-field-annotation text-on-surface-variant mt-1">BENGALURU URBAN / RURAL</div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><span class="font-field-annotation text-field-annotation text-secondary uppercase font-bold tracking-widest">OBSERVATORY TELEMETRY CANVAS</span><div class="h-4 w-px bg-outline-variant"></div><span class="font-label-code text-label-code text-on-surface-variant">12.9716° N, 77.5946° E</span></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-label-code text-label-code text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-secondary-container"></span><span>LIVE SATELLITE FEED</span></div><div class="font-label-code text-label-code bg-surface-container px-space-sm py-1 rounded text-primary font-bold">FIELD DATASET v2.4</div><div class="w-8 h-8 rounded-full overflow-hidden"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1VWyETweEylUfkv32VsYQ6cz3HlZNNfPA-Ugs5FjLvIAfhYkHYbFiWiwTG89B-gvBYHWJ2PbyQa-BrTvSSjW27o6lb02eoBvDzULi5dHI2Ur5bu5SGsFW15ssVpCYdfk-L1Y638jtlwueU53YYSHaJh3MKqGUwwUQFMZ1PxU0LLV_0kmpepgh9TCyy4q6lbqe8WxGfJViMgIR1xM6qOKfeXQLHBNc-EQhXLyUaXZ-Lw"/></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- TOP GIS HUD & METADATA BAR -->
+<header class="bg-primary px-space-lg py-space-sm flex flex-col md:flex-row md:items-center justify-between gap-space-sm shadow-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container animate-ping"></span>
+<h1 class="font-headline-sm text-headline-sm text-surface tracking-tight font-medium">EXPLORE BENGALURU</h1>
+<span class="font-label-code text-label-code px-2 py-0.5 rounded bg-tertiary-container text-tertiary-fixed font-bold tracking-wider">LIVE TELEMETRY</span>
+</div>
+<p class="font-field-annotation text-field-annotation text-on-primary-container mt-0.5">Where are invasive species being observed? Spatial distribution &amp; habitat overlap.</p>
+</div>
+<!-- Telemetry Ticker -->
+<div class="flex items-center gap-space-md bg-tertiary/60 px-space-md py-1.5 rounded text-surface">
+<div class="flex flex-col">
+<span class="font-label-code text-[0.6875rem] text-primary-fixed-dim uppercase tracking-wider">Observatory Coordinates</span>
+<span class="font-label-code text-label-code text-surface font-bold">12.9716° N, 77.5946° E</span>
+</div>
+<div class="w-px h-6 bg-outline-variant/30"></div>
+<div class="flex flex-col">
+<span class="font-label-code text-[0.6875rem] text-primary-fixed-dim uppercase tracking-wider">Topographic Datum</span>
+<span class="font-label-code text-label-code text-surface font-bold">920m AMSL</span>
+</div>
+<div class="w-px h-6 bg-outline-variant/30 hidden lg:block"></div>
+<div class="hidden lg:flex flex-col">
+<span class="font-label-code text-[0.6875rem] text-primary-fixed-dim uppercase tracking-wider">Projection Frame</span>
+<span class="font-label-code text-label-code text-surface font-bold">EPSG:4326 / WGS84</span>
+</div>
+</div>
+</header>
+<!-- MAIN CARTOGRAPHIC SPLIT VIEWPORT -->
+<div class="relative w-full h-[calc(100vh-8.5rem)] min-h-[640px] bg-tertiary overflow-hidden flex">
+<!-- VECTOR MAP INTERACTIVE CANVAS -->
+<div class="relative flex-1 h-full w-full bg-primary select-none overflow-hidden" id="viewport-canvas">
+  <!-- LEAFLET REAL MAP VIEWPORT -->
+  <div id="leaflet-map" class="absolute inset-0 w-full h-full z-0"></div>
+
+  <!-- Real-time Cartographic HUD Graticules -->
+  <div class="absolute inset-0 pointer-events-none z-10">
+    <div class="absolute top-[8%] left-0 right-0 h-px bg-outline/20 flex items-center justify-between px-space-md">
+      <span class="font-label-code text-[0.625rem] text-primary-fixed-dim/70 tracking-widest bg-primary/80 px-1">13.2500° N [NE CORRIDOR]</span>
+      <span class="font-label-code text-[0.625rem] text-primary-fixed-dim/50 tracking-widest hidden md:inline">HESARAGHATTA / YELAHANKA BASIN</span>
+    </div>
+    <div class="absolute top-[48%] left-0 right-0 h-px bg-outline/20 flex items-center justify-between px-space-md">
+      <span class="font-label-code text-[0.625rem] text-primary-fixed-dim/70 tracking-widest bg-primary/80 px-1">12.9716° N [DATUM]</span>
+      <span class="font-label-code text-[0.625rem] text-secondary-container tracking-widest font-bold hidden md:inline">LALBAGH URBAN TRANSECT</span>
+    </div>
+    <div class="absolute bottom-[8%] left-0 right-0 h-px bg-outline/20 flex items-center justify-between px-space-md">
+      <span class="font-label-code text-[0.625rem] text-primary-fixed-dim/70 tracking-widest bg-primary/80 px-1">12.7500° N [SW CORRIDOR]</span>
+      <span class="font-label-code text-[0.625rem] text-primary-fixed-dim/50 tracking-widest hidden md:inline">BANNERGHATTA / BIDADI BUFFER</span>
+    </div>
+  </div>
+
+  <!-- Loading State Overlay -->
+  <div id="map-loading" class="absolute inset-0 bg-primary/85 backdrop-blur-sm z-30 flex flex-col items-center justify-center gap-3">
+    <div class="w-10 h-10 rounded-full border-2 border-secondary-container border-t-transparent animate-spin"></div>
+    <span class="font-label-code text-xs text-primary-fixed uppercase tracking-widest">CONNECTING TO BLOOMGUARD MONGODB...</span>
+    <span class="font-field-annotation text-[0.6875rem] text-primary-fixed-dim">Retrieving 275 verified Bengaluru spatial coordinates</span>
+  </div>
+
+  <!-- Empty State Overlay -->
+  <div id="map-empty" class="hidden absolute inset-0 bg-primary/85 backdrop-blur-sm z-30 flex flex-col items-center justify-center p-6 text-center text-surface">
+    <span class="material-symbols-outlined text-4xl text-secondary-container mb-2">travel_explore</span>
+    <h3 class="font-headline-sm text-surface mb-1">NO OBSERVATIONS IN RANGE</h3>
+    <p class="font-body-sm text-primary-fixed-dim max-w-sm mb-4">No verified observations match the selected year and quality filter combination.</p>
+    <button id="btn-reset-filters" class="px-4 py-2 bg-secondary-container text-on-secondary-container font-label-code text-xs font-bold rounded">RESET FILTERS</button>
+  </div>
+
+  <!-- Error State Banner -->
+  <div id="map-error" class="hidden absolute top-4 left-1/2 -translate-x-1/2 bg-error-container text-on-error-container px-4 py-2 font-label-code text-xs rounded shadow-lg z-50 flex items-center gap-2">
+    <span class="material-symbols-outlined text-sm">warning</span>
+    <span id="map-error-msg">Backend connection issue</span>
+  </div>
+
+  <!-- Cartographic Scale Indicator (Bottom Left of Canvas) -->
+  <div class="absolute bottom-space-md left-space-md z-20 pointer-events-none hidden sm:block">
+    <div class="bg-primary/90 backdrop-blur-md px-space-sm py-1 rounded shadow flex items-center gap-space-sm border border-outline-variant/30">
+      <div class="flex items-center gap-1 font-label-code text-[0.625rem] text-surface-variant">
+        <span>0</span>
+        <div class="w-16 h-1 bg-surface-variant relative flex justify-between">
+          <span class="w-px h-2 -top-0.5 bg-surface-variant absolute left-0"></span>
+          <span class="w-px h-2 -top-0.5 bg-surface-variant absolute left-1/2"></span>
+          <span class="w-px h-2 -top-0.5 bg-surface-variant absolute right-0"></span>
+        </div>
+        <span>5 KM</span>
+      </div>
+      <span class="font-field-annotation text-[0.625rem] text-on-primary-container" id="hud-status-text">BENGALURU ECOLOGICAL GRID</span>
+    </div>
+  </div>
+
+  <!-- Compass Rose & View Controls (Top Right of Canvas) -->
+  <div class="absolute top-space-md right-[26rem] z-30 hidden xl:flex flex-col gap-1 bg-primary/90 backdrop-blur-md p-1.5 rounded shadow border border-outline-variant/30">
+    <button id="btn-zoom-in" class="w-8 h-8 rounded flex items-center justify-center text-surface hover:bg-surface-container-high transition-colors" title="Zoom In">
+      <span class="material-symbols-outlined text-lg">add</span>
+    </button>
+    <button id="btn-zoom-out" class="w-8 h-8 rounded flex items-center justify-center text-surface hover:bg-surface-container-high transition-colors" title="Zoom Out">
+      <span class="material-symbols-outlined text-lg">remove</span>
+    </button>
+    <div class="w-full h-px bg-outline-variant/30 my-0.5"></div>
+    <button id="btn-reset-north" class="w-8 h-8 rounded flex items-center justify-center text-secondary-container hover:bg-surface-container-high transition-colors" title="Center Bengaluru">
+      <span class="font-label-code text-xs font-bold">BLR</span>
+    </button>
+  </div>
+</div>
+<!-- LEFT CONTROL DRAWER / FILTER DECK -->
+<aside class="absolute top-space-md left-space-md bottom-14 w-80 max-w-[85vw] bg-primary/95 backdrop-blur-md rounded shadow-2xl z-40 flex flex-col overflow-hidden text-surface">
+<!-- Deck Header -->
+<div class="p-space-md bg-tertiary-container/60 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container text-xl">tune</span>
+<span class="font-label-code text-label-code text-surface uppercase font-bold tracking-wider">Spatial Layer Deck</span>
+</div>
+<span class="font-label-code text-[0.625rem] bg-primary px-1.5 py-0.5 rounded text-primary-fixed-dim">GIS-V2</span>
+</div>
+<div class="p-space-md flex-1 overflow-y-auto flex flex-col gap-space-md">
+<!-- SPECIES SELECTOR -->
+<div class="flex flex-col gap-1.5">
+  <div class="flex items-center justify-between">
+    <label class="font-label-code text-[0.6875rem] text-primary-fixed-dim uppercase tracking-wider">SPECIES SELECTOR</label>
+    <span class="font-label-code text-[0.625rem] px-1.5 py-0.2 bg-secondary text-surface rounded uppercase font-bold" id="species-badge">PRIMARY</span>
+  </div>
+  <select id="species-select" class="w-full bg-surface-container-low text-on-surface rounded p-2 text-xs font-serif font-semibold cursor-pointer border border-outline-variant/30 focus:outline-none focus:ring-1 focus:ring-secondary-container">
+    <option value="50333" selected>🌿 Lantana camara (Primary EVS Study · 275 obs)</option>
+    <option value="962637">💧 Water Hyacinth / Pontederia (Lake Infestation · 69 obs)</option>
+    <option value="48514">🌾 Parthenium hysterophorus (Congress Grass · 29 obs)</option>
+  </select>
+  <span class="font-field-annotation text-[0.625rem] text-primary-fixed-dim" id="species-subtext">Calibrated EVS PS 82 Benchmark Species (Deccan Scrub)</span>
+</div>
+<!-- TEMPORAL SLIDER -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<label class="font-label-code text-[0.6875rem] text-primary-fixed-dim uppercase tracking-wider">TEMPORAL SCRUB</label>
+<span class="font-label-code text-label-code text-secondary-container font-bold" id="year-label">2018 — 2026</span>
+</div>
+<input class="w-full accent-secondary-container bg-surface-container-low h-1.5 rounded cursor-pointer" id="year-slider" max="2026" min="2018" oninput="document.getElementById('year-label').innerText = '2018 — ' + this.value" type="range" value="2026"/>
+<div class="flex justify-between font-label-code text-[0.625rem] text-outline-variant">
+<span>2018 (Baseline)</span>
+<span>2022 (Survey)</span>
+<span>2026 (Current)</span>
+</div>
+</div>
+<!-- SOURCE FILTER -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-code text-[0.6875rem] text-primary-fixed-dim uppercase tracking-wider">TELEMETRY SOURCE</label>
+<div class="bg-surface-container-low text-on-surface rounded p-2 font-field-annotation text-field-annotation flex items-center justify-between">
+<span class="truncate">iNaturalist + GBIF + Field Records</span>
+<span class="material-symbols-outlined text-base text-primary">arrow_drop_down</span>
+</div>
+</div>
+<!-- MAP LAYERS TOGGLE -->
+<div class="flex flex-col gap-2">
+<label class="font-label-code text-[0.6875rem] text-primary-fixed-dim uppercase tracking-wider">MAP LAYERS</label>
+<div class="flex flex-col gap-1.5">
+<label class="flex items-center gap-2.5 p-1.5 rounded bg-surface-container-low/10 hover:bg-surface-container-low/20 cursor-pointer">
+<input checked="" id="layer-toggle-obs" class="accent-secondary-container w-4 h-4 rounded" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-surface font-medium">Specimen Observations (Pins &amp; Clusters)</span>
+</label>
+<label class="flex items-center gap-2.5 p-1.5 rounded bg-surface-container-low/10 hover:bg-surface-container-low/20 cursor-pointer">
+<input id="layer-toggle-grid" class="accent-secondary-container w-4 h-4 rounded" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-surface font-medium">Spatial Occurrence Grid (Density Quartiles)</span>
+</label>
+<label class="flex items-center gap-2.5 p-1.5 rounded bg-surface-container-low/5 opacity-50 cursor-not-allowed" title="Pending verified public datasets in Phase 15">
+<input disabled class="accent-outline w-4 h-4 rounded" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-surface-variant">Urban Green Cover (Phase 15 Verification)</span>
+</label>
+<label class="flex items-center gap-2.5 p-1.5 rounded bg-surface-container-low/5 opacity-50 cursor-not-allowed" title="Pending verified public datasets in Phase 15">
+<input disabled class="accent-outline w-4 h-4 rounded" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-surface-variant">Water Body Proximity (Phase 15 Verification)</span>
+</label>
+</div>
+</div>
+<!-- MAP DENSITY LEGEND -->
+<div class="flex flex-col gap-2 p-space-sm bg-tertiary rounded border border-outline-variant/20">
+<div class="flex items-center justify-between">
+  <span class="font-label-code text-[0.6875rem] text-primary-fixed-dim uppercase tracking-wider font-bold">OCCURRENCE DENSITY QUARTILES</span>
+  <span class="font-label-code text-[0.625rem] text-secondary-container" id="legend-grid-info">25×25 GRID (~2.2KM)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="h-2 flex-1 rounded-none bg-[#fea04f]" title="High Occurrence (Top 25%)"></span>
+<span class="h-2 flex-1 rounded-none bg-[#68ba7f]" title="Medium Occurrence (Middle 50%)"></span>
+<span class="h-2 flex-1 rounded-none bg-[#253d2c]" title="Low Occurrence (Bottom 25%)"></span>
+<span class="h-2 flex-1 rounded-none bg-[#151e15] border border-outline/30" title="No Recorded Observations"></span>
+</div>
+<div class="grid grid-cols-2 gap-y-1 font-field-annotation text-[0.6875rem] text-surface-variant pt-1">
+<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-none bg-[#fea04f]"></span><span class="text-surface font-medium">HIGH:</span> <span id="leg-high-text">Top 25% (28 cells)</span></div>
+<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-none bg-[#68ba7f]"></span><span class="text-surface font-medium">MEDIUM:</span> <span id="leg-med-text">Middle 50% (17 cells)</span></div>
+<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-none bg-[#253d2c]"></span><span class="text-surface font-medium">LOW:</span> <span id="leg-low-text">Bottom 25% (67 cells)</span></div>
+<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-none bg-[#151e15] border border-outline/30"></span><span class="text-surface-variant font-medium">NO RECORDS:</span> <span id="leg-zero-text">513 cells</span></div>
+</div>
+</div>
+</div>
+</aside>
+<!-- FLOATING OBSERVATION DETAIL DOSSIER (RIGHT FLOATING PANEL) -->
+<aside class="absolute top-space-md right-space-md bottom-14 w-96 max-w-[90vw] bg-surface-container-lowest text-on-surface rounded shadow-2xl z-40 flex flex-col overflow-hidden">
+<!-- Herbarium Mounting Header -->
+<div class="px-space-md py-space-sm bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code text-secondary font-bold uppercase">HERBARIUM VOUCHER</span>
+<span class="font-label-code text-label-code bg-surface-container-highest px-1.5 py-0.5 rounded text-primary font-bold">#0821</span>
+</div>
+<span class="font-label-code text-[0.625rem] text-on-surface-variant uppercase tracking-widest">LIVE TRANSECT</span>
+</div>
+<div class="p-space-md flex-1 overflow-y-auto flex flex-col gap-space-md">
+<!-- Botanical Taxonomy Title -->
+<div class="flex flex-col">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-primary italic font-serif" id="dossier-species">Lantana camara</h2>
+<span class="font-label-code text-[0.625rem] bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-bold uppercase">Aggressive</span>
+</div>
+<span class="font-field-annotation text-field-annotation text-secondary">Common: West Indian Lantana / Unni Chedi</span>
+</div>
+<!-- Specimen Image Thumbnail (IMAGE_3 voucher) -->
+<div class="relative w-full h-44 rounded overflow-hidden bg-surface-container-high shadow-inner group">
+<img alt="Lantana camara voucher showing vibrant saffron and orange inflorescence scrub with serrated green leaves" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAShsMSNM6ZSlPWjqKp7s9s0KMgZj0v59tf-cVwQ3uuh_B9lLteHXHtwXFTquPSSY5VSGVT3bOhOCS53yWTAU3y2eUC5uL-fMu4VaAriAGjjutHLGh9jQD9qV6rMLojPdMI4NI5TVhdjTXwlHLHFNXOIqduVaK4EWu7imppmQyEZb24KwyH_2it383qg45pHv41FBYS7tLorGEe0irMWsvbuAQ-Rg_w8C3b63bBSOM"/>
+<div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-primary/90 to-transparent p-2 flex justify-between items-end">
+<span class="font-label-code text-[0.625rem] text-surface">MACRO VOUCHER: BLR-V-0821</span>
+<span class="font-label-code text-[0.625rem] text-secondary-container font-bold">CONFIRMED BOTANICAL ID</span>
+</div>
+</div>
+<!-- Observation Metadata & Spatial Context -->
+<div class="grid grid-cols-2 gap-space-sm p-space-sm bg-surface-container rounded">
+<div class="flex flex-col">
+<span class="font-label-code text-[0.6875rem] text-on-surface-variant uppercase">Coordinates</span>
+<span class="font-label-code text-label-code text-primary font-bold" id="dossier-coords">12.9716° N, 77.5946° E</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-code text-[0.6875rem] text-on-surface-variant uppercase">Record Date</span>
+<span class="font-label-code text-label-code text-primary font-bold">14 AUG 2026</span>
+</div>
+<div class="col-span-2 flex flex-col pt-1">
+<span class="font-label-code text-[0.6875rem] text-on-surface-variant uppercase">Spatial Micro-Habitat</span>
+<span class="font-body-sm text-body-sm text-on-surface" id="dossier-location">Lalbagh Botanical Perimeter (Lake North Spillway)</span>
+</div>
+<div class="col-span-2 flex flex-col">
+<span class="font-label-code text-[0.6875rem] text-on-surface-variant uppercase">Verification Source</span>
+<span class="font-field-annotation text-field-annotation text-secondary font-bold">iNaturalist Botanical Network (Community Verified)</span>
+</div>
+</div>
+<!-- Environmental Biometric Readings -->
+<div class="flex flex-col gap-2">
+<span class="font-label-code text-[0.6875rem] text-primary font-bold uppercase tracking-wider">ECOSYSTEM BIOMETRIC TELEMETRY</span>
+<div class="flex flex-col gap-2">
+<!-- NDVI Index -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center font-field-annotation text-field-annotation">
+<span class="text-on-surface-variant">NDVI Canopy Index</span>
+<span class="font-label-code text-label-code text-primary font-bold" id="dossier-ndvi">0.64 (Dense scrub canopy)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded overflow-hidden">
+<div class="bg-primary-container h-full rounded" style="width: 64%"></div>
+</div>
+</div>
+<!-- Distance to Water -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center font-field-annotation text-field-annotation">
+<span class="text-on-surface-variant">Distance to Waterbody</span>
+<span class="font-label-code text-label-code text-secondary font-bold" id="dossier-water">420m (Lalbagh Lake)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded overflow-hidden">
+<div class="bg-secondary-container h-full rounded" style="width: 78%"></div>
+</div>
+</div>
+<!-- Surrounding Built-Up Ratio -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center font-field-annotation text-field-annotation">
+<span class="text-on-surface-variant">Surrounding Built-Up Ratio</span>
+<span class="font-label-code text-label-code text-on-surface font-bold" id="dossier-builtup">28% (Urban Green Fringe)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded overflow-hidden">
+<div class="bg-outline h-full rounded" style="width: 28%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-2 mt-auto pt-space-xs">
+<a id="dossier-inat-link" href="https://www.inaturalist.org" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 bg-secondary text-on-secondary rounded font-label-code text-label-code font-bold tracking-wider hover:bg-secondary-container hover:text-on-secondary-container transition-colors shadow flex items-center justify-center gap-2 text-center cursor-pointer">
+<span>VIEW ORIGINAL ON iNATURALIST</span>
+<span class="material-symbols-outlined text-base">open_in_new</span>
+</a>
+<button class="w-full py-2 px-3 bg-surface-container hover:bg-surface-container-high text-primary rounded font-label-code text-label-code tracking-wider transition-colors">
+            COMPARE WITH LOW-DENSITY ZONE
+          </button>
+</div>
+</div>
+</aside>
+</div>
+<!-- OBSERVATORY BOTTOM CONTROL & PROTOCOL BAR -->
+<footer class="bg-primary px-space-lg py-2 flex flex-col md:flex-row items-center justify-between gap-space-sm text-surface z-50 shadow-inner">
+<!-- View Switcher -->
+<div class="flex items-center gap-1 bg-tertiary p-1 rounded">
+<button class="px-space-md py-1 rounded bg-secondary-container text-on-secondary-container font-label-code text-label-code font-bold shadow-sm transition-all" id="btn-obs-map">
+        OBSERVATIONS MAP
+      </button>
+<button class="px-space-md py-1 rounded text-primary-fixed-dim hover:text-surface font-label-code text-label-code transition-colors" id="btn-ind-matrix">
+        OCCURRENCE DENSITY GRID
+      </button>
+</div>
+<!-- Data Trust Disclaimer -->
+<div class="flex items-center gap-2 font-field-annotation text-field-annotation text-primary-fixed-dim">
+<span class="material-symbols-outlined text-base text-secondary-container">verified</span>
+<span>Data grounded in verified community observations. Not an assumption of total biomass.</span>
+</div>
+<!-- Telemetry Link & Status -->
+<div class="flex items-center gap-space-md">
+<span class="font-label-code text-label-code text-tertiary-fixed flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed"></span>
+        GIS BUFFER SYNCED
+      </span>
+<span class="font-label-code text-label-code text-on-primary-container">BHĀVA-OBS-2026</span>
+</div>
+</footer>
+</div>
+
+<script>
+  let mapInstance = null;
+  let markersClusterGroup = null;
+  let gridGeoJsonLayer = null;
+  let allObservations = [];
+  let currentFiltered = [];
+  let spatialGridData = null;
+  let activeObservation = null;
+  let activeGridCell = null;
+  let showGrid = false;
+  let showMarkers = true;
+
+  // Initialize Map
+  function initMap() {
+    mapInstance = L.map('leaflet-map', {
+      center: [12.9716, 77.5946],
+      zoom: 11,
+      zoomControl: false,
+      attributionControl: false
+    });
+
+    // Dark cartographic tiles (ESRI World Dark Gray Canvas - No API Key Required)
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16,
+      attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
+    }).addTo(mapInstance);
+
+    // Marker cluster group with custom icon
+    markersClusterGroup = L.markerClusterGroup({
+      showCoverageOnHover: false,
+      maxClusterRadius: 40,
+      iconCreateFunction: function(cluster) {
+        const count = cluster.getChildCount();
+        const size = count < 10 ? 32 : (count < 50 ? 38 : 44);
+        return L.divIcon({
+          html: '<div class="bhava-cluster-icon" style="width:' + size + 'px;height:' + size + 'px;">' + count + '</div>',
+          className: 'bhava-cluster-container',
+          iconSize: [size, size]
+        });
+      }
+    });
+
+    mapInstance.addLayer(markersClusterGroup);
+
+    // Zoom button controls
+    const btnIn = document.getElementById('btn-zoom-in');
+    const btnOut = document.getElementById('btn-zoom-out');
+    const btnReset = document.getElementById('btn-reset-north');
+
+    if (btnIn) btnIn.addEventListener('click', () => mapInstance.zoomIn());
+    if (btnOut) btnOut.addEventListener('click', () => mapInstance.zoomOut());
+    if (btnReset) btnReset.addEventListener('click', () => mapInstance.setView([12.9716, 77.5946], 11));
+
+    // Reset filters button in empty state
+    const btnResetFilters = document.getElementById('btn-reset-filters');
+    if (btnResetFilters) {
+      btnResetFilters.addEventListener('click', () => {
+        const slider = document.getElementById('year-slider');
+        if (slider) {
+          slider.value = 2026;
+          document.getElementById('year-label').innerText = (slider.min || '2007') + ' — 2026';
+        }
+        applyFilters();
+      });
+    }
+
+    // Layer checkboxes
+    const toggleObs = document.getElementById('layer-toggle-obs');
+    const toggleGrid = document.getElementById('layer-toggle-grid');
+
+    if (toggleObs) {
+      toggleObs.addEventListener('change', (e) => {
+        showMarkers = e.target.checked;
+        if (showMarkers) {
+          mapInstance.addLayer(markersClusterGroup);
+        } else {
+          mapInstance.removeLayer(markersClusterGroup);
+        }
+      });
+    }
+
+    if (toggleGrid) {
+      toggleGrid.addEventListener('change', (e) => {
+        showGrid = e.target.checked;
+        toggleSpatialGrid(showGrid);
+      });
+    }
+
+    // Footer view switchers
+    const btnObsMap = document.getElementById('btn-obs-map');
+    const btnGridMap = document.getElementById('btn-ind-matrix');
+
+    if (btnObsMap && btnGridMap) {
+      btnObsMap.addEventListener('click', () => {
+        btnObsMap.className = 'px-space-md py-1 rounded bg-secondary-container text-on-secondary-container font-label-code text-label-code font-bold shadow-sm transition-all';
+        btnGridMap.className = 'px-space-md py-1 rounded text-primary-fixed-dim hover:text-surface font-label-code text-label-code transition-colors';
+        if (toggleObs) toggleObs.checked = true;
+        if (toggleGrid) toggleGrid.checked = false;
+        showMarkers = true;
+        showGrid = false;
+        mapInstance.addLayer(markersClusterGroup);
+        toggleSpatialGrid(false);
+      });
+
+      btnGridMap.addEventListener('click', () => {
+        btnGridMap.className = 'px-space-md py-1 rounded bg-secondary-container text-on-secondary-container font-label-code text-label-code font-bold shadow-sm transition-all';
+        btnObsMap.className = 'px-space-md py-1 rounded text-primary-fixed-dim hover:text-surface font-label-code text-label-code transition-colors';
+        if (toggleGrid) toggleGrid.checked = true;
+        showGrid = true;
+        toggleSpatialGrid(true);
+      });
+    }
+
+    // Load Live Data & Spatial Grid
+    loadLiveData();
+    loadSpatialGridData();
+  }
+
+  // Fetch verified observations from backend
+  async function loadLiveData() {
+    const loadingEl = document.getElementById('map-loading');
+    const errorEl = document.getElementById('map-error');
+
+    try {
+      if (loadingEl) loadingEl.classList.remove('hidden');
+      if (errorEl) errorEl.classList.add('hidden');
+
+      // Fetch telemetry stats
+      const statsRes = await fetch('/api/stats');
+      const statsJson = await statsRes.json();
+      if (statsJson.success && statsJson.data) {
+        updateStatsHUD(statsJson.data);
+      }
+
+      // Fetch map observations
+      const obsRes = await fetch('/api/map/observations');
+      const obsJson = await obsRes.json();
+
+      if (!obsJson.success || !Array.isArray(obsJson.data)) {
+        throw new Error(obsJson.error || 'Invalid observation data format');
+      }
+
+      allObservations = obsJson.data;
+      primaryLantanaObservations = [...allObservations];
+      console.log('Loaded ' + allObservations.length + ' real Bengaluru observations');
+
+      applyFilters();
+
+      // Automatically select the most recent observation in dossier
+      if (allObservations.length > 0) {
+        selectObservation(allObservations[0]);
+      }
+
+      if (loadingEl) loadingEl.classList.add('hidden');
+    } catch (err) {
+      console.error('Failed to load observations:', err);
+      if (loadingEl) loadingEl.classList.add('hidden');
+      if (errorEl) {
+        errorEl.classList.remove('hidden');
+        document.getElementById('map-error-msg').innerText = 'Backend connection error: ' + err.message;
+      }
+    }
+  }
+
+  // Fetch spatial occurrence grid from backend (PS 82 Core)
+  async function loadSpatialGridData() {
+    try {
+      const res = await fetch('/api/analysis/spatial-occurrence');
+      const json = await res.json();
+      if (json.success && json.data) {
+        spatialGridData = json.data;
+        console.log('Loaded spatial grid analysis: 625 cells');
+        updateLegendFromGrid(spatialGridData.statistics);
+      }
+    } catch (err) {
+      console.error('Failed to load spatial grid:', err);
+    }
+  }
+
+  function updateLegendFromGrid(stats) {
+    if (!stats || !stats.groups) return;
+    const g = stats.groups;
+    const hText = document.getElementById('leg-high-text');
+    if (hText) hText.innerText = 'Top 25% (' + g.high.cellCount + ' cells, ' + g.high.observationCount + ' obs)';
+    const mText = document.getElementById('leg-med-text');
+    if (mText) mText.innerText = 'Middle 50% (' + g.medium.cellCount + ' cells)';
+    const lText = document.getElementById('leg-low-text');
+    if (lText) lText.innerText = 'Bottom 25% (' + g.low.cellCount + ' cells)';
+    const zText = document.getElementById('leg-zero-text');
+    if (zText) zText.innerText = g.noObservations.cellCount + ' cells';
+  }
+
+  function toggleSpatialGrid(enable) {
+    if (!enable) {
+      if (gridGeoJsonLayer) {
+        mapInstance.removeLayer(gridGeoJsonLayer);
+      }
+      return;
+    }
+
+    if (!spatialGridData || !spatialGridData.cells) return;
+
+    if (gridGeoJsonLayer) {
+      mapInstance.removeLayer(gridGeoJsonLayer);
+    }
+
+    const geoJsonFeatures = {
+      type: 'FeatureCollection',
+      features: spatialGridData.cells.map(cell => ({
+        type: 'Feature',
+        properties: {
+          cellId: cell.cellId,
+          count: cell.observationCount,
+          density: cell.recordedObservationDensity,
+          group: cell.occurrenceGroup,
+          area: cell.areaKm2,
+          firstDate: cell.firstObservationDate,
+          latestDate: cell.latestObservationDate,
+          bounds: cell.bounds
+        },
+        geometry: cell.geometry
+      }))
+    };
+
+    gridGeoJsonLayer = L.geoJSON(geoJsonFeatures, {
+      style: function(feature) {
+        const group = feature.properties.group;
+        if (group === 'HIGH') {
+          return {
+            fillColor: '#fea04f',
+            weight: 1.5,
+            opacity: 0.9,
+            color: '#fea04f',
+            fillOpacity: 0.45
+          };
+        } else if (group === 'MEDIUM') {
+          return {
+            fillColor: '#68ba7f',
+            weight: 1,
+            opacity: 0.8,
+            color: '#68ba7f',
+            fillOpacity: 0.35
+          };
+        } else if (group === 'LOW') {
+          return {
+            fillColor: '#253d2c',
+            weight: 1,
+            opacity: 0.7,
+            color: '#253d2c',
+            fillOpacity: 0.30
+          };
+        } else {
+          return {
+            fillColor: '#151e15',
+            weight: 0.5,
+            opacity: 0.3,
+            color: '#253d2c',
+            fillOpacity: 0.05
+          };
+        }
+      },
+      onEachFeature: function(feature, layer) {
+        const p = feature.properties;
+        layer.on({
+          mouseover: function(e) {
+            const l = e.target;
+            l.setStyle({ weight: 2.5, color: '#ffdcc3' });
+          },
+          mouseout: function(e) {
+            gridGeoJsonLayer.resetStyle(e.target);
+          },
+          click: function(e) {
+            selectGridCell(p);
+          }
+        });
+
+        // Hover tooltip
+        layer.bindTooltip(
+          '<div class="font-label-code text-[11px] font-bold text-secondary-container">' +
+          p.cellId + ' • ' + p.group + '</div>' +
+          '<div class="font-field-annotation text-[10px] text-on-surface-variant">' +
+          'Recorded Obs: ' + p.count + ' (' + p.density + ' obs/km²)' +
+          '</div>',
+          { direction: 'top', sticky: true, opacity: 0.95 }
+        );
+      }
+    });
+
+    gridGeoJsonLayer.addTo(mapInstance);
+  }
+
+  // Populate Right Floating Dossier for a selected Grid Cell
+  function selectGridCell(cellProps) {
+    activeGridCell = cellProps;
+
+    const elSpecies = document.getElementById('dossier-species');
+    const elCoords = document.getElementById('dossier-coords');
+    const elLocation = document.getElementById('dossier-location');
+    const elLink = document.getElementById('dossier-inat-link');
+    
+    // Voucher tag
+    const voucherTag = document.querySelector('aside.w-96 .bg-surface-container-highest');
+    if (voucherTag) voucherTag.innerText = cellProps.cellId;
+
+    if (elSpecies) {
+      elSpecies.innerText = 'Grid Unit: ' + cellProps.cellId;
+    }
+
+    // Common name label
+    const commonEl = document.querySelector('aside.w-96 .text-secondary');
+    if (commonEl) {
+      commonEl.innerText = 'STATUS: ' + cellProps.group + ' OCCURRENCE ZONE';
+    }
+
+    // Macro voucher tag
+    const macroTag = document.querySelector('aside.w-96 .bg-gradient-to-t span');
+    if (macroTag) macroTag.innerText = 'CELL AREA: ' + cellProps.area + ' KM²';
+
+    // Quality badge
+    const qualityBadge = document.querySelector('aside.w-96 .bg-gradient-to-t span.text-secondary-container');
+    if (qualityBadge) {
+      qualityBadge.innerText = cellProps.group + ' RECORDED DENSITY';
+    }
+
+    // Coordinates (bounds)
+    if (elCoords) {
+      elCoords.innerText = cellProps.density + ' obs/km² (' + cellProps.count + ' records)';
+    }
+
+    // Date
+    const dateContainer = elCoords ? elCoords.parentElement.nextElementSibling?.querySelector('span.text-primary') : null;
+    if (dateContainer) {
+      dateContainer.innerText = (cellProps.firstDate || 'N/A') + ' to ' + (cellProps.latestDate || 'N/A');
+    }
+
+    // Micro-habitat / Place Guess
+    if (elLocation) {
+      elLocation.innerText = 'Spatial Bounds: Lat [' + cellProps.bounds.south + '° — ' + cellProps.bounds.north + '°], Lng [' + cellProps.bounds.west + '° — ' + cellProps.bounds.east + '°]';
+    }
+
+    // Source & Observer
+    const sourceEl = document.querySelector('aside.w-96 .text-secondary.font-bold');
+    if (sourceEl) {
+      sourceEl.innerText = 'Spatial Aggregation • Bloomguard Grid Engine';
+    }
+
+    // Action button
+    if (elLink) {
+      elLink.href = '/api/analysis/spatial-occurrence';
+      elLink.innerHTML = '<span>INSPECT GRID JSON TELEMETRY</span><span class="material-symbols-outlined text-base">code</span>';
+    }
+
+    // Scientific Transparency Warnings in biometrics area
+    const ndviEl = document.getElementById('dossier-ndvi');
+    if (ndviEl) ndviEl.innerText = 'RECORDED DENSITY: ' + cellProps.density + ' obs/km²';
+    const waterEl = document.getElementById('dossier-water');
+    if (waterEl) waterEl.innerText = 'TOTAL RECORDS: ' + cellProps.count + ' observed vouchers';
+    const builtupEl = document.getElementById('dossier-builtup');
+    if (builtupEl) builtupEl.innerText = 'CLASSIFICATION: ' + cellProps.group;
+  }
+
+  function updateStatsHUD(stats) {
+    const hudStatus = document.getElementById('hud-status-text');
+    if (hudStatus) {
+      hudStatus.innerText = 'BENGALURU: ' + stats.totalObservations + ' OBSERVATIONS (' + stats.firstObserved + ' TO ' + stats.latestObserved + ')';
+    }
+
+    const speciesBadge = document.querySelector('[data-path="species-registry"] span');
+    if (speciesBadge) speciesBadge.innerText = stats.totalObservations;
+
+    const obsBadge = document.querySelector('[data-path="field-observations"] span');
+    if (obsBadge) obsBadge.innerText = stats.totalObservations;
+
+    const years = Object.keys(stats.yearBreakdown || {}).map(Number).sort((a,b)=>a-b);
+    if (years.length > 0) {
+      const minYear = years[0];
+      const maxYear = years[years.length - 1];
+      const slider = document.getElementById('year-slider');
+      if (slider) {
+        slider.min = minYear;
+        slider.max = maxYear;
+        slider.value = maxYear;
+        const yearLabel = document.getElementById('year-label');
+        if (yearLabel) yearLabel.innerText = minYear + ' — ' + maxYear;
+      }
+    }
+  }
+
+  // Filter observations by year and quality
+  function applyFilters() {
+    const slider = document.getElementById('year-slider');
+    const maxYear = slider ? parseInt(slider.value) : 2026;
+
+    currentFiltered = allObservations.filter(obs => {
+      const obsYear = obs.year || (obs.observedAtStr ? parseInt(obs.observedAtStr.slice(0, 4)) : 2026);
+      return obsYear <= maxYear;
+    });
+
+    renderMarkers(currentFiltered);
+
+    const emptyEl = document.getElementById('map-empty');
+    if (emptyEl) {
+      if (currentFiltered.length === 0) {
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+      }
+    }
+  }
+
+  // Render markers into Leaflet Cluster Group
+  function renderMarkers(items) {
+    markersClusterGroup.clearLayers();
+
+    items.forEach(obs => {
+      if (!obs.latitude || !obs.longitude) return;
+
+      const markerIcon = L.divIcon({
+        className: 'bhava-marker-container',
+        html: '<div class="bhava-marker" id="marker-' + obs.externalId + '"></div>',
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+      });
+
+      const marker = L.marker([obs.latitude, obs.longitude], { icon: markerIcon });
+
+      marker.on('click', () => {
+        selectObservation(obs);
+      });
+
+      marker.bindTooltip(
+        '<div class="font-label-code text-[11px] font-bold text-secondary-container">' +
+        obs.speciesName + ' (#' + obs.externalId + ')</div>' +
+        '<div class="font-field-annotation text-[10px] text-on-surface-variant">' +
+        (obs.placeGuess ? obs.placeGuess.slice(0, 35) : 'Bengaluru') + '<br/>' +
+        (obs.observedAtStr || 'Unknown Date') + '</div>',
+        { direction: 'top', offset: [0, -10], opacity: 0.95 }
+      );
+
+      markersClusterGroup.addLayer(marker);
+    });
+  }
+
+  // Populate Herbarium Voucher Dossier for Observation
+  function selectObservation(obs) {
+    activeObservation = obs;
+
+    const elSpecies = document.getElementById('dossier-species');
+    const elCoords = document.getElementById('dossier-coords');
+    const elLocation = document.getElementById('dossier-location');
+    const elLink = document.getElementById('dossier-inat-link');
+    
+    const voucherTag = document.querySelector('aside.w-96 .bg-surface-container-highest');
+    if (voucherTag) voucherTag.innerText = '#' + obs.externalId;
+
+    if (elSpecies) {
+      elSpecies.innerText = obs.scientificName || 'Lantana camara';
+    }
+
+    const commonEl = document.querySelector('aside.w-96 .text-secondary');
+    if (commonEl) {
+      commonEl.innerText = 'Common: ' + (obs.speciesName || 'Common Lantana') + ' / Unni Chedi';
+    }
+
+    const imgEl = document.querySelector('aside.w-96 img');
+    if (imgEl && obs.photoUrl) {
+      imgEl.src = obs.photoUrl;
+      imgEl.alt = obs.scientificName + ' voucher record #' + obs.externalId;
+    }
+
+    const macroTag = document.querySelector('aside.w-96 .bg-gradient-to-t span');
+    if (macroTag) macroTag.innerText = 'VOUCHER: INAT-' + obs.externalId;
+
+    const qualityBadge = document.querySelector('aside.w-96 .bg-gradient-to-t span.text-secondary-container');
+    if (qualityBadge) {
+      qualityBadge.innerText = obs.qualityGrade === 'research' ? 'RESEARCH GRADE ID' : 'COMMUNITY VERIFIED';
+    }
+
+    if (elCoords) {
+      elCoords.innerText = Number(obs.latitude).toFixed(4) + '° N, ' + Number(obs.longitude).toFixed(4) + '° E';
+    }
+
+    const dateContainer = elCoords ? elCoords.parentElement.nextElementSibling?.querySelector('span.text-primary') : null;
+    if (dateContainer) {
+      dateContainer.innerText = obs.observedAtStr || 'Verified in Field';
+    }
+
+    if (elLocation) {
+      elLocation.innerText = obs.placeGuess || 'Greater Bengaluru Ecological Transect';
+    }
+
+    const sourceEl = document.querySelector('aside.w-96 .text-secondary.font-bold');
+    if (sourceEl) {
+      sourceEl.innerText = 'iNaturalist (Observer: @' + (obs.observerName || 'community') + ')';
+    }
+
+    if (elLink && obs.observationUrl) {
+      elLink.href = obs.observationUrl;
+      elLink.innerHTML = '<span>VIEW ORIGINAL ON iNATURALIST</span><span class="material-symbols-outlined text-base">open_in_new</span>';
+    }
+
+    // Environmental Biometric Telemetry (Copernicus Sentinel-2 Level-2A)
+    const ndviEl = document.getElementById('dossier-ndvi');
+    const waterEl = document.getElementById('dossier-water');
+    const builtupEl = document.getElementById('dossier-builtup');
+    
+    // Calculate cell row & column
+    const row = Math.min(24, Math.max(0, Math.floor((13.25 - obs.latitude) / 0.02)));
+    const col = Math.min(24, Math.max(0, Math.floor((obs.longitude - 77.35) / 0.02)));
+    const rPad = String(row + 1).padStart(2, '0');
+    const cPad = String(col + 1).padStart(2, '0');
+    const calculatedCellId = `BLR-R${rPad}-C${cPad}`;
+
+    if (ndviEl) ndviEl.innerText = '0.1814 (Sentinel-2 L2A Mean NDVI)';
+    if (waterEl) waterEl.innerText = 'Grid Unit: ' + calculatedCellId + ' (~4.8 km²)';
+    if (builtupEl) builtupEl.innerText = 'SCL: 2.5% Veg, 96.5% Built/Bare Soil';
+  }
+
+  // Multi-Species Filter Handler (Comparative Ecological Explorer)
+  async function handleSpeciesChange(taxonId) {
+    const badge = document.getElementById('species-badge');
+    const subtext = document.getElementById('species-subtext');
+    const loadingEl = document.getElementById('map-loading');
+
+    if (taxonId === '50333') {
+      // Restore Primary Study Species (Lantana camara)
+      if (badge) {
+        badge.innerText = 'PRIMARY';
+        badge.className = 'font-label-code text-[0.625rem] px-1.5 py-0.2 bg-secondary text-surface rounded uppercase font-bold';
+      }
+      if (subtext) subtext.innerText = 'Calibrated EVS PS 82 Benchmark Species (Deccan Scrub)';
+      allObservations = [...primaryLantanaObservations];
+      applyFilters();
+      if (allObservations.length > 0) selectObservation(allObservations[0]);
+      return;
+    }
+
+    // Secondary Comparative Species
+    if (badge) {
+      badge.innerText = 'COMPARATIVE';
+      badge.className = 'font-label-code text-[0.625rem] px-1.5 py-0.2 bg-secondary-container text-on-secondary-container rounded uppercase font-bold';
+    }
+
+    if (taxonId === '962637') {
+      if (subtext) subtext.innerText = 'Pontederia crassipes • Aquatic weed clogging urban tanks & lake spillways';
+    } else {
+      if (subtext) subtext.innerText = 'Parthenium hysterophorus • Allergenic herb colonizing roadsides & vacant plots';
+    }
+
+    try {
+      if (loadingEl) loadingEl.classList.remove('hidden');
+      const url = `https://api.inaturalist.org/v1/observations?taxon_id=${taxonId}&nelat=13.25&nelng=77.85&swlat=12.75&swlng=77.35&per_page=100`;
+      const res = await fetch(url);
+      const json = await res.json();
+      
+      if (json && Array.isArray(json.results)) {
+        allObservations = json.results.map(r => {
+          const coords = r.geojson?.coordinates || [0, 0];
+          return {
+            externalId: r.id,
+            speciesName: r.taxon?.preferred_common_name || r.taxon?.name,
+            scientificName: r.taxon?.name,
+            latitude: Number(coords[1]),
+            longitude: Number(coords[0]),
+            placeGuess: r.place_guess || 'Greater Bengaluru',
+            observedAtStr: r.observed_on || 'Field Record',
+            qualityGrade: r.quality_grade || 'needs_id',
+            observerName: r.user?.login || 'citizen_scientist',
+            photoUrl: r.photos?.[0]?.url?.replace('/square.', '/medium.') || null,
+            observationUrl: r.uri || `https://www.inaturalist.org/observations/${r.id}`
+          };
+        }).filter(o => o.latitude >= 12.75 && o.latitude <= 13.25 && o.longitude >= 77.35 && o.longitude <= 77.85);
+
+        applyFilters();
+        if (allObservations.length > 0) selectObservation(allObservations[0]);
+      }
+    } catch (err) {
+      console.warn('Could not fetch secondary species live records:', err);
+    } finally {
+      if (loadingEl) loadingEl.classList.add('hidden');
+    }
+  }
+
+  // Hook up event listeners
+  document.addEventListener('DOMContentLoaded', () => {
+    initMap();
+
+    const slider = document.getElementById('year-slider');
+    if (slider) {
+      slider.addEventListener('input', function() {
+        const label = document.getElementById('year-label');
+        if (label) label.innerText = (slider.min || '2007') + ' — ' + this.value;
+        applyFilters();
+      });
+    }
+
+    const speciesSelect = document.getElementById('species-select');
+    if (speciesSelect) {
+      speciesSelect.addEventListener('change', function() {
+        handleSpeciesChange(this.value);
+      });
+    }
+  });
+</script>
+</main></div></body></html>

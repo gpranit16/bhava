@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Ecological Insights & Indicator Comparison — BHĀVA Field Folio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #f2fced;
+        color: #151e15;
+      }
+    }
+    ::selection {
+      background-color: #ffdcc3;
+      color: #2f1500;
+    }
+    .paper-texture {
+      background-image: radial-gradient(#151e15 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+      opacity: 0.04;
+    }
+    .specimen-border {
+      border: 1px solid rgba(15, 39, 24, 0.15);
+    }
+    .archival-stamp {
+      border: 1.5px dashed #914c00;
+    }
+    .bar-transition {
+      transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.9; }
+    }
+    .pulse-soft {
+      animation: pulseSoft 2.5s infinite ease-in-out;
+    }
+  </style>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#f2fced",
+            "surface-dim": "#d2ddcf",
+            "surface-bright": "#f2fced",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#ecf7e8",
+            "surface-container": "#e6f1e2",
+            "surface-container-high": "#e1ebdc",
+            "surface-container-highest": "#dbe6d7",
+            "on-surface": "#151e15",
+            "on-surface-variant": "#424843",
+            "primary": "#0f2718",
+            "primary-container": "#253d2c",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#8da892",
+            "secondary": "#914c00",
+            "secondary-container": "#fea04f",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#ffdcc3",
+            "on-secondary-fixed": "#2f1500",
+            "tertiary": "#002911",
+            "tertiary-fixed-dim": "#85d89b",
+            "outline": "#737972",
+            "outline-variant": "#c2c8c1",
+            "earth-brown": "#5a3e2b"
+          },
+          fontFamily: {
+            "serif": ["EB Garamond", "serif"],
+            "sans": ["\"Source Sans 3\"", "sans-serif"],
+            "mono": ["\"Courier Prime\"", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-sans text-on-surface antialiased relative min-h-screen">
+  <!-- Subtle Background Paper Texture Layer -->
+  <div class="fixed inset-0 paper-texture pointer-events-none z-0"></div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur border-b border-primary/10">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 group">
+        <span class="w-7 h-7 rounded bg-primary-container text-surface flex items-center justify-center font-serif text-base font-bold">भ</span>
+        <div class="flex items-baseline gap-2">
+          <span class="font-serif text-xl tracking-tight text-primary font-bold group-hover:text-secondary transition-colors">BHĀVA</span>
+          <span class="font-mono text-[10px] text-secondary tracking-widest uppercase hidden sm:inline">INSIGHTS</span>
+        </div>
+      </a>
+
+      <!-- Clean Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-mono tracking-wider">
+        <a href="/" class="text-on-surface-variant hover:text-primary transition-colors">HOME</a>
+        <a href="/explore" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5">
+          <span>MAP</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+        </a>
+        <a href="/insights" class="text-primary font-bold border-b border-primary pb-0.5">INSIGHTS</a>
+        <a href="/ai-field-notes" class="text-on-surface-variant hover:text-primary transition-colors">AI NOTES</a>
+        <a href="/species" class="text-on-surface-variant hover:text-primary transition-colors">SPECIES</a>
+        <a href="/methodology" class="text-on-surface-variant hover:text-primary transition-colors">METHODOLOGY</a>
+        <a href="/data-transparency" class="text-on-surface-variant hover:text-primary transition-colors">TRANSPARENCY</a>
+        <a href="/about" class="text-on-surface-variant hover:text-primary transition-colors">ABOUT</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-1.5 text-primary rounded" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-xl">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-surface-container-low border-b border-primary/10 px-6 py-4 space-y-2 text-xs font-mono">
+      <a href="/" class="block py-1 text-on-surface-variant hover:text-primary">HOME</a>
+      <a href="/explore" class="block py-1 text-on-surface-variant hover:text-primary">EXPLORE MAP</a>
+      <a href="/insights" class="block py-1 text-primary font-bold">INSIGHTS</a>
+      <a href="/ai-field-notes" class="block py-1 text-on-surface-variant hover:text-primary">AI NOTES</a>
+      <a href="/species" class="block py-1 text-on-surface-variant hover:text-primary">SPECIES</a>
+      <a href="/methodology" class="block py-1 text-on-surface-variant hover:text-primary">METHODOLOGY</a>
+      <a href="/data-sources" class="block py-1 text-on-surface-variant hover:text-primary">DATA SOURCES</a>
+      <a href="/data-transparency" class="block py-1 text-on-surface-variant hover:text-primary">TRANSPARENCY</a>
+      <a href="/about" class="block py-1 text-on-surface-variant hover:text-primary">ABOUT</a>
+    </div>
+  </header>
+
+  <!-- MAIN EDITORIAL CONTAINER -->
+  <main class="relative z-10 py-12 px-6 sm:px-10 lg:px-12 max-w-6xl mx-auto">
+
+    <!-- 1. HERO SECTION -->
+    <section class="py-12 border-b border-primary/15">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-8 flex flex-col justify-center">
+          <div class="inline-flex items-center gap-2 text-secondary mb-3 font-serif italic text-lg">
+            <span class="material-symbols-outlined text-sm">menu_book</span>
+            <span>Comparative Ecological Ledger · Problem Statement 82</span>
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-primary font-normal tracking-tight leading-[1.05] uppercase mb-6">
+            WHAT DOES<br/>
+            <span class="italic font-light text-secondary">THE DATA</span><br/>
+            TELL US?
+          </h1>
+
+          <p class="font-serif text-2xl sm:text-3xl text-on-surface-variant font-normal leading-relaxed max-w-2xl mb-8">
+            An observation-led comparison of Bengaluru grid cells with high and low recorded occurrence of <span class="italic text-primary font-semibold">Lantana camara</span>.
+          </p>
+
+          <!-- Core Academic Field Annotation Card -->
+          <div class="p-5 bg-surface-container/80 border-l-4 border-secondary shadow-sm rounded-r">
+            <div class="flex items-center gap-2 mb-1.5 font-mono text-xs text-secondary uppercase tracking-widest font-bold">
+              <span class="material-symbols-outlined text-base">psychology_alt</span>
+              <span>Ecological Mandate &amp; Research Question</span>
+            </div>
+            <p class="font-serif text-lg text-primary italic leading-relaxed">
+              “Compare ecological indicators between affected and less-affected areas to observe whether spatial concentration of recorded observations associates with measurable canopy or spectral differences.”
+            </p>
+          </div>
+        </div>
+
+        <!-- Hero Metadata Grid Card (Field Tag Style) -->
+        <div class="lg:col-span-4 bg-surface-container-lowest p-6 specimen-border shadow-sm rounded-sm">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-primary/10">
+            <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest">STUDY DOSSIER METADATA</span>
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          </div>
+
+          <div class="space-y-4 font-mono text-xs">
+            <div class="flex flex-col pb-2.5 border-b border-primary/5">
+              <span class="text-on-surface-variant uppercase text-[11px]">SPECIES</span>
+              <span class="font-serif text-base italic font-semibold text-primary">Lantana camara</span>
+              <span class="text-[10px] text-outline">Taxon ID: 50333 (Verbenaceae)</span>
+            </div>
+
+            <div class="flex flex-col pb-2.5 border-b border-primary/5">
+              <span class="text-on-surface-variant uppercase text-[11px]">STUDY REGION</span>
+              <span class="text-sm font-bold text-primary">Greater Bengaluru</span>
+              <span class="text-[10px] text-outline">Deccan Plateau / Karnataka</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pb-2.5 border-b border-primary/5">
+              <div>
+                <span class="text-on-surface-variant uppercase text-[11px]">OBSERVATIONS</span>
+                <span class="text-base font-bold text-primary block" id="meta-obs-count">275</span>
+                <span class="text-[10px] text-outline">100% In-BBox Verified</span>
+              </div>
+              <div>
+                <span class="text-on-surface-variant uppercase text-[11px]">GRID MATRIX</span>
+                <span class="text-base font-bold text-primary block" id="meta-grid-count">625 cells</span>
+                <span class="text-[10px] text-outline">25 × 25 Contiguous</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col">
+              <span class="text-on-surface-variant uppercase text-[11px]">ENVIRONMENTAL DATA</span>
+              <span class="text-sm font-bold text-primary">Sentinel-2 / 28 MAR 2024</span>
+              <span class="text-[10px] text-outline">Copernicus BOA Level-2A (10m)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PRIMARY RESEARCH FINDING SECTION -->
+    <section class="py-14 border-b border-primary/15">
+      <div class="mb-4">
+        <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest">KEY ECOLOGICAL INDICATOR</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-primary font-normal tracking-tight uppercase mt-1">
+          OBSERVED NDVI DIFFERENCE
+        </h2>
+      </div>
+
+      <!-- Main Finding Presentation Card -->
+      <div class="bg-surface-container-lowest p-8 lg:p-10 specimen-border shadow-md rounded-sm mt-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- High vs Low Metric Display -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              
+              <!-- HIGH Occurrence Stat Card -->
+              <div class="p-5 bg-surface-container-low border-l-4 border-secondary rounded">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-mono text-xs font-bold text-secondary uppercase tracking-wider">HIGH OCCURRENCE</span>
+                  <span class="font-mono text-xs text-on-surface-variant">n = 28 cells</span>
+                </div>
+                <div class="font-serif text-4xl sm:text-5xl text-primary font-bold my-1" id="stat-high-ndvi">
+                  0.1814
+                </div>
+                <span class="font-sans text-xs text-on-surface-variant">Mean Surface NDVI (March 28)</span>
+              </div>
+
+              <!-- LOW Occurrence Stat Card -->
+              <div class="p-5 bg-surface-container border-l-4 border-primary rounded">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-mono text-xs font-bold text-primary uppercase tracking-wider">LOW OCCURRENCE</span>
+                  <span class="font-mono text-xs text-on-surface-variant">n = 69 cells</span>
+                </div>
+                <div class="font-serif text-4xl sm:text-5xl text-primary font-bold my-1" id="stat-low-ndvi">
+                  0.1796
+                </div>
+                <span class="font-sans text-xs text-on-surface-variant">Mean Surface NDVI (March 28)</span>
+              </div>
+
+            </div>
+
+            <!-- Visual Horizontal Comparison Bar -->
+            <div class="space-y-3 pt-2">
+              <div class="flex items-center justify-between font-mono text-xs">
+                <span class="text-on-surface-variant">RELATIVE SPECTRAL COMPARISON</span>
+                <span class="text-primary font-bold">SCALE: 0.1000 — 0.2500 NDVI</span>
+              </div>
+
+              <!-- Bar 1: High -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-sans">
+                  <span class="font-semibold text-secondary">High Occurrence Cells (n=28)</span>
+                  <span class="font-mono font-bold text-primary" id="bar-high-label">0.1814</span>
+                </div>
+                <div class="h-4 bg-surface-container-high rounded-full overflow-hidden flex">
+                  <div id="bar-high" class="bar-transition bg-secondary h-full rounded-full" style="width: 54.3%;"></div>
+                </div>
+              </div>
+
+              <!-- Bar 2: Low -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-sans">
+                  <span class="font-semibold text-primary">Low Occurrence Cells (n=69)</span>
+                  <span class="font-mono font-bold text-primary" id="bar-low-label">0.1796</span>
+                </div>
+                <div class="h-4 bg-surface-container-high rounded-full overflow-hidden flex">
+                  <div id="bar-low" class="bar-transition bg-primary h-full rounded-full" style="width: 53.1%;"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Difference & Scientific Caveat Column -->
+          <div class="lg:col-span-5 flex flex-col justify-between p-6 bg-surface-container rounded border border-primary/10">
+            <div>
+              <span class="font-mono text-xs text-on-surface-variant uppercase tracking-wider block mb-1">
+                OBSERVED DIFFERENCE
+              </span>
+              <div class="flex items-baseline gap-3 mb-2">
+                <span class="font-serif text-5xl font-bold text-secondary" id="stat-diff-val">+0.0018</span>
+                <span class="font-mono text-base font-bold text-primary" id="stat-diff-pct">(+1.0%)</span>
+              </div>
+              <span class="font-mono text-xs text-outline block mb-5">High Mean − Low Mean NDVI</span>
+
+              <!-- Dynamic Scientific Interpretation Paragraph -->
+              <div class="p-4 bg-surface-container-lowest border border-primary/10 rounded font-serif text-base text-primary leading-relaxed">
+                <span class="block mb-2 font-mono text-[11px] uppercase tracking-wider text-secondary font-bold">
+                  [SCIENTIFIC INTERPRETATION]
+                </span>
+                <p id="primary-interpretation-text">
+                  High-occurrence cells had a slightly higher mean NDVI than low-occurrence cells in the selected 28 March 2024 Sentinel-2 benchmark scene.
+                </p>
+                <p class="mt-2 text-sm text-on-surface-variant font-sans italic border-t border-primary/10 pt-2" id="primary-interpretation-caveat">
+                  The observed difference is small and does not establish a causal relationship.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HIGH VS LOW COMPREHENSIVE STATISTICAL COMPARISON -->
+    <section class="py-14 border-b border-primary/15">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest">METRIC BREAKDOWN</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-primary font-normal tracking-tight uppercase mt-1">
+            HIGH VS LOW COMPARISON
+          </h2>
+        </div>
+        <div class="font-mono text-xs text-on-surface-variant">
+          EVALUATING 4 CELL-LEVEL QUANTILES ACROSS COHORT CELLS
+        </div>
+      </div>
+
+      <!-- Comparison Metrics Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Metric 1: Mean -->
+        <div class="bg-surface-container-lowest p-5 specimen-border shadow-sm rounded-sm">
+          <div class="flex items-center justify-between pb-2 mb-3 border-b border-primary/10 font-mono text-xs">
+            <span class="font-bold text-primary">MEAN NDVI</span>
+            <span class="text-secondary font-semibold">Cohort Average</span>
+          </div>
+          <div class="space-y-3 font-mono">
+            <div class="flex justify-between items-baseline">
+              <span class="text-xs text-on-surface-variant">HIGH (n=28)</span>
+              <span class="font-serif text-2xl font-bold text-secondary" id="stat-mean-high">0.1814</span>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <span class="text-xs text-on-surface-variant">LOW (n=69)</span>
+              <span class="font-serif text-2xl font-bold text-primary" id="stat-mean-low">0.1796</span>
+            </div>
+            <div class="pt-2 border-t border-primary/5 flex justify-between text-xs text-outline">
+              <span>Delta</span>
+              <span class="font-bold text-secondary">+0.0018</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric 2: Median -->
+        <div class="bg-surface-container-lowest p-5 specimen-border shadow-sm rounded-sm">
+          <div class="flex items-center justify-between pb-2 mb-3 border-b border-primary/10 font-mono text-xs">
+            <span class="font-bold text-primary">MEDIAN NDVI</span>
+            <span class="text-secondary font-semibold">50th Percentile</span>
+          </div>
+          <div class="space-y-3 font-mono">
+            <div class="flex justify-between items-baseline">
+              <span class="text-xs text-on-surface-variant">HIGH (n=28)</span>
+              <span class="font-serif text-2xl font-bold text-secondary" id="stat-med-high">0.1827</span>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <span class="text-xs text-on-surface-variant">LOW (n=69)</span>
+              <span class="font-serif text-2xl font-bold text-primary" id="stat-med-low">0.1797</span>
+            </div>
+            <div class="pt-2 border-t border-primary/5 flex justify-between text-xs text-outline">
+              <span>Delta</span>
+              <span class="font-bold text-secondary">+0.0030</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric 3: Minimum -->
+        <div class="bg-surface-container-lowest p-5 specimen-border shadow-sm rounded-sm">
+          <div class="flex items-center justify-between pb-2 mb-3 border-b border-primary/10 font-mono text-xs">
+            <span class="font-bold text-primary">MINIMUM NDVI</span>
+            <span class="text-on-surface-variant">Lower Bound</span>
+          </div>
+          <div class="space-y-3 font-mono">
+            <div class="flex justify-between items-baseline">
+              <span class="text-xs text-on-surface-variant">HIGH (n=28)</span>
+              <span class="font-serif text-2xl font-bold text-secondary" id="stat-min-high">0.1419</span>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <span class="text-xs text-on-surface-variant">LOW (n=69)</span>
+              <span class="font-serif text-2xl font-bold text-primary" id="stat-min-low">0.1107</span>
+            </div>
+            <div class="pt-2 border-t border-primary/5 flex justify-between text-xs text-outline">
+              <span>Delta</span>
+              <span class="font-bold text-secondary">+0.0312</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric 4: Maximum -->
+        <div class="bg-surface-container-lowest p-5 specimen-border shadow-sm rounded-sm">
+          <div class="flex items-center justify-between pb-2 mb-3 border-b border-primary/10 font-mono text-xs">
+            <span class="font-bold text-primary">MAXIMUM NDVI</span>
+            <span class="text-on-surface-variant">Upper Bound</span>
+          </div>
+          <div class="space-y-3 font-mono">
+            <div class="flex justify-between items-baseline">
+              <span class="text-xs text-on-surface-variant">HIGH (n=28)</span>
+              <span class="font-serif text-2xl font-bold text-secondary" id="stat-max-high">0.2260</span>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <span class="text-xs text-on-surface-variant">LOW (n=69)</span>
+              <span class="font-serif text-2xl font-bold text-primary" id="stat-max-low">0.2421</span>
+            </div>
+            <div class="pt-2 border-t border-primary/5 flex justify-between text-xs text-outline">
+              <span>Delta</span>
+              <span class="font-bold text-primary">-0.0161</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. OCCURRENCE DISTRIBUTION SECTION -->
+    <section class="py-14 border-b border-primary/15">
+      <div class="mb-8">
+        <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest">SPATIAL SAMPLE COMPOSITION</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-primary font-normal tracking-tight uppercase mt-1">
+          OCCURRENCE DISTRIBUTION
+        </h2>
+        <p class="font-sans text-sm text-on-surface-variant max-w-2xl mt-1">
+          Complete partition of all 625 cells across Greater Bengaluru based on recorded iNaturalist observation frequency.
+        </p>
+      </div>
+
+      <!-- Macro Summary Overview Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        
+        <div class="p-6 bg-surface-container-lowest specimen-border rounded-sm">
+          <span class="font-mono text-xs text-on-surface-variant uppercase tracking-wider block mb-1">TOTAL STUDY CELLS</span>
+          <span class="font-serif text-4xl sm:text-5xl font-bold text-primary">625</span>
+          <span class="font-sans text-xs text-outline block mt-2">100% of study bounding box covered</span>
+        </div>
+
+        <div class="p-6 bg-surface-container-low specimen-border rounded-sm">
+          <span class="font-mono text-xs text-secondary uppercase tracking-wider block mb-1">CELLS WITH RECORDED OBSERVATIONS</span>
+          <span class="font-serif text-4xl sm:text-5xl font-bold text-secondary">114</span>
+          <span class="font-sans text-xs text-on-surface-variant block mt-2">18.24% of total spatial grid</span>
+        </div>
+
+        <div class="p-6 bg-surface-container specimen-border rounded-sm">
+          <span class="font-mono text-xs text-earth-brown uppercase tracking-wider block mb-1">NO RECORDED OBSERVATIONS</span>
+          <span class="font-serif text-4xl sm:text-5xl font-bold text-earth-brown">511</span>
+          <span class="font-sans text-xs text-on-surface-variant block mt-2">81.76% of total spatial grid</span>
+        </div>
+
+      </div>
+
+      <!-- Occurrence Cohort Breakdown Bar & Card -->
+      <div class="bg-surface-container-lowest p-6 specimen-border rounded-sm">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-primary/10">
+          <span class="font-mono text-xs text-primary font-bold uppercase tracking-wider">OBSERVED COHORT BREAKDOWN (114 CELLS)</span>
+          <span class="font-mono text-xs text-on-surface-variant">TOTAL 275 OBSERVATIONS</span>
+        </div>
+
+        <!-- Proportional Progress Bar -->
+        <div class="w-full h-5 rounded-full overflow-hidden flex bg-surface-container-high mb-6">
+          <div class="bg-secondary h-full text-white text-[10px] font-mono flex items-center justify-center font-bold" style="width: 24.56%;" title="HIGH: 28 cells">
+            28 HIGH
+          </div>
+          <div class="bg-secondary-container h-full text-on-secondary-fixed text-[10px] font-mono flex items-center justify-center font-bold" style="width: 14.91%;" title="MEDIUM: 17 cells">
+            17 MED
+          </div>
+          <div class="bg-primary h-full text-surface text-[10px] font-mono flex items-center justify-center font-bold" style="width: 60.53%;" title="LOW: 69 cells">
+            69 LOW
+          </div>
+        </div>
+
+        <!-- 3 Cohort Metric Columns -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs">
+          
+          <div class="p-4 bg-surface-container-low rounded border border-secondary/20">
+            <div class="flex justify-between items-baseline mb-1">
+              <span class="font-bold text-secondary text-sm">HIGH OCCURRENCE</span>
+              <span class="font-serif text-2xl font-bold text-secondary">28</span>
+            </div>
+            <p class="font-sans text-xs text-on-surface-variant">≥ 3 observations per cell (≥ 0.625 obs/km²). Contains 172 total observations.</p>
+          </div>
+
+          <div class="p-4 bg-surface-container rounded border border-primary/10">
+            <div class="flex justify-between items-baseline mb-1">
+              <span class="font-bold text-primary text-sm">MEDIUM OCCURRENCE</span>
+              <span class="font-serif text-2xl font-bold text-primary">17</span>
+            </div>
+            <p class="font-sans text-xs text-on-surface-variant">Exactly 2 observations per cell (0.417 obs/km²). Contains 34 total observations.</p>
+          </div>
+
+          <div class="p-4 bg-surface-container rounded border border-primary/20">
+            <div class="flex justify-between items-baseline mb-1">
+              <span class="font-bold text-primary text-sm">LOW OCCURRENCE</span>
+              <span class="font-serif text-2xl font-bold text-primary">69</span>
+            </div>
+            <p class="font-sans text-xs text-on-surface-variant">Exactly 1 observation per cell (0.208 obs/km²). Contains 69 total observations.</p>
+          </div>
+
+        </div>
+
+        <!-- Mandatory Absence Disclaimer -->
+        <div class="mt-5 p-3.5 bg-surface-container/60 border-l-2 border-secondary font-serif text-sm text-primary italic">
+          “Important: The 511 cells are strictly designated as ‘No Recorded Observations’ in public community science registries. No recorded observations do not confirm biological absence.”
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SCENE CLASSIFICATION COMPOSITION SECTION (SCL) -->
+    <section class="py-14 border-b border-primary/15">
+      <div class="mb-4">
+        <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest">SENTINEL-2 SPECTRAL QA</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-primary font-normal tracking-tight uppercase mt-1">
+          SCENE CLASSIFICATION COMPOSITION
+        </h2>
+      </div>
+
+      <!-- Provenance Warning Banner -->
+      <div class="p-4 bg-surface-container-high border-l-4 border-primary rounded-sm mb-6 font-sans text-xs text-on-surface-variant leading-relaxed">
+        <strong class="font-bold text-primary uppercase font-mono block mb-0.5">Scientific Classification Provenance:</strong>
+        This analysis is derived directly from the <span class="font-semibold text-primary">Copernicus Sentinel-2 Level-2A Scene Classification Layer (SCL)</span> benchmarked on 28 March 2024, <span class="underline">not</span> a dedicated land-use/land-cover (LULC) product. Bare soil and built-up urban surfaces are spectrally grouped in this SCL derivation and not independently partitioned.
+      </div>
+
+      <!-- High vs Low Scene Classification Breakdown Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- High Occurrence SCL Card -->
+        <div class="bg-surface-container-lowest p-6 specimen-border shadow-sm rounded-sm">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-secondary/20">
+            <div>
+              <span class="font-mono text-xs text-secondary font-bold uppercase tracking-wider block">HIGH OCCURRENCE COHORT</span>
+              <span class="font-sans text-xs text-on-surface-variant">n = 28 cells</span>
+            </div>
+            <span class="px-2 py-0.5 bg-secondary/10 text-secondary font-mono text-[11px] font-bold rounded">SCL PROPORTIONS</span>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Vegetation -->
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1">
+                <span class="text-primary font-bold">Vegetation (SCL Class 4)</span>
+                <span class="font-serif text-lg font-bold text-primary">2.5%</span>
+              </div>
+              <div class="h-3 bg-surface-container rounded-full overflow-hidden">
+                <div class="bg-tertiary-fixed-dim h-full rounded-full" style="width: 2.5%;"></div>
+              </div>
+            </div>
+
+            <!-- Bare Soil / Non-Vegetated -->
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1">
+                <span class="text-secondary font-bold">Bare Soil / Non-Vegetated Built-up (SCL Class 5)</span>
+                <span class="font-serif text-lg font-bold text-secondary">96.5%</span>
+              </div>
+              <div class="h-3 bg-surface-container rounded-full overflow-hidden">
+                <div class="bg-secondary h-full rounded-full" style="width: 96.5%;"></div>
+              </div>
+            </div>
+
+            <!-- Water -->
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1">
+                <span class="text-on-surface-variant font-bold">Water Bodies (SCL Class 6)</span>
+                <span class="font-serif text-lg font-bold text-primary">0.8%</span>
+              </div>
+              <div class="h-3 bg-surface-container rounded-full overflow-hidden">
+                <div class="bg-blue-600 h-full rounded-full" style="width: 0.8%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Low Occurrence SCL Card -->
+        <div class="bg-surface-container-lowest p-6 specimen-border shadow-sm rounded-sm">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-primary/20">
+            <div>
+              <span class="font-mono text-xs text-primary font-bold uppercase tracking-wider block">LOW OCCURRENCE COHORT</span>
+              <span class="font-sans text-xs text-on-surface-variant">n = 69 cells</span>
+            </div>
+            <span class="px-2 py-0.5 bg-primary/10 text-primary font-mono text-[11px] font-bold rounded">SCL PROPORTIONS</span>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Vegetation -->
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1">
+                <span class="text-primary font-bold">Vegetation (SCL Class 4)</span>
+                <span class="font-serif text-lg font-bold text-primary">2.2%</span>
+              </div>
+              <div class="h-3 bg-surface-container rounded-full overflow-hidden">
+                <div class="bg-tertiary-fixed-dim h-full rounded-full" style="width: 2.2%;"></div>
+              </div>
+            </div>
+
+            <!-- Bare Soil / Non-Vegetated -->
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1">
+                <span class="text-secondary font-bold">Bare Soil / Non-Vegetated Built-up (SCL Class 5)</span>
+                <span class="font-serif text-lg font-bold text-secondary">95.4%</span>
+              </div>
+              <div class="h-3 bg-surface-container rounded-full overflow-hidden">
+                <div class="bg-secondary h-full rounded-full" style="width: 95.4%;"></div>
+              </div>
+            </div>
+
+            <!-- Water -->
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1">
+                <span class="text-on-surface-variant font-bold">Water Bodies (SCL Class 6)</span>
+                <span class="font-serif text-lg font-bold text-primary">2.3%</span>
+              </div>
+              <div class="h-3 bg-surface-container rounded-full overflow-hidden">
+                <div class="bg-blue-600 h-full rounded-full" style="width: 2.3%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. RESEARCH INTERPRETATION SECTION -->
+    <section class="py-14 border-b border-primary/15">
+      <div class="mb-4">
+        <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest">ECOLOGICAL ANALYSIS</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-primary font-normal tracking-tight uppercase mt-1">
+          READING THE RESULT
+        </h2>
+      </div>
+
+      <div class="bg-surface-container-lowest p-8 lg:p-10 archival-stamp shadow-sm rounded-sm">
+        <div class="flex items-center gap-2 mb-4 font-mono text-xs text-secondary uppercase tracking-widest font-bold">
+          <span class="material-symbols-outlined text-base">verified</span>
+          <span>DETERMINISTIC EMPIRICAL SYNTHESIS</span>
+        </div>
+
+        <blockquote class="font-serif text-2xl sm:text-3xl text-primary leading-relaxed mb-6" id="api-interpretation-body">
+          “High-occurrence cells had a slightly higher mean NDVI than low-occurrence cells in the selected 28 March 2024 Sentinel-2 benchmark scene. The difference is small (+0.0018) and does not establish a causal relationship.”
+        </blockquote>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-primary/10 font-sans text-sm text-on-surface-variant leading-relaxed">
+          <div>
+            <h4 class="font-mono text-xs font-bold text-primary uppercase mb-1">1. Context of Spatial Granularity</h4>
+            <p>
+              At a cell size of ~2.2 × 2.2 km (~4.8 km²), vegetation indices reflect composite Deccan Plateau landscapes including roadside verges, lakes, scrub patches, and urban settlements. A +0.0018 NDVI variation reflects micro-habitat associations rather than species-specific monocultures.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-mono text-xs font-bold text-primary uppercase mb-1">2. Non-Causal Nature of Observational Data</h4>
+            <p>
+              Citizen science observations cluster where urban residents and naturalists actively explore (e.g., peri-urban parks, tank bunds, forest fringes). The observed difference demonstrates spatial co-occurrence in public records, not an ecological impact caused by the invasive species.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. DATA PROVENANCE SECTION -->
+    <section class="py-14 border-b border-primary/15">
+      <div class="mb-6">
+        <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest">REPRODUCIBILITY LEDGER</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-primary font-normal tracking-tight uppercase mt-1">
+          DATA PROVENANCE
+        </h2>
+      </div>
+
+      <div class="bg-surface-container-lowest p-6 specimen-border shadow-sm rounded-sm">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 font-mono text-xs">
+          
+          <div>
+            <span class="text-on-surface-variant uppercase text-[10px] block mb-1">DATASET</span>
+            <span class="font-bold text-primary text-xs block">Copernicus Sentinel-2 Level-2A</span>
+          </div>
+
+          <div>
+            <span class="text-on-surface-variant uppercase text-[10px] block mb-1">SCENE IDENTIFIER</span>
+            <span class="font-bold text-primary text-[11px] block break-all">S2A_T43PGQ_20240328T051856_L2A</span>
+          </div>
+
+          <div>
+            <span class="text-on-surface-variant uppercase text-[10px] block mb-1">SCENE TIMESTAMP</span>
+            <span class="font-bold text-primary text-xs block">28 March 2024</span>
+          </div>
+
+          <div>
+            <span class="text-on-surface-variant uppercase text-[10px] block mb-1">NATIVE RESOLUTION</span>
+            <span class="font-bold text-primary text-xs block">10m BOA Reflectance</span>
+          </div>
+
+          <div>
+            <span class="text-on-surface-variant uppercase text-[10px] block mb-1">ANALYTICAL GRID</span>
+            <span class="font-bold text-primary text-xs block">~2.2 × 2.2 km (625 Cells)</span>
+          </div>
+
+          <div>
+            <span class="text-on-surface-variant uppercase text-[10px] block mb-1">ACCESS REPOSITORY</span>
+            <a href="https://earth-search.aws.element84.com/v1" target="_blank" rel="noopener noreferrer" class="font-bold text-secondary hover:underline inline-flex items-center gap-0.5">
+              AWS Earth Search / Copernicus
+              <span class="material-symbols-outlined text-xs">open_in_new</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SCIENTIFIC LIMITATIONS: READ BEFORE INTERPRETING -->
+    <section class="py-14 border-b border-primary/15">
+      <div class="mb-6">
+        <span class="font-mono text-xs text-secondary font-bold uppercase tracking-widest">MANDATORY SCIENTIFIC CAVEATS</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-primary font-normal tracking-tight uppercase mt-1">
+          READ BEFORE INTERPRETING
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <div class="p-6 bg-surface-container-lowest border-l-4 border-secondary shadow-sm rounded-sm">
+          <div class="flex items-center gap-2 mb-2 font-mono text-xs text-secondary font-bold">
+            <span class="material-symbols-outlined text-base">rule</span>
+            <span>PRINCIPLE 1: SAMPLING BIAS</span>
+          </div>
+          <p class="font-serif text-lg text-primary leading-relaxed">
+            “Recorded observation density reflects available public observations and does not directly represent true abundance.”
+          </p>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest border-l-4 border-secondary shadow-sm rounded-sm">
+          <div class="flex items-center gap-2 mb-2 font-mono text-xs text-secondary font-bold">
+            <span class="material-symbols-outlined text-base">rule</span>
+            <span>PRINCIPLE 2: ABSENCE VS NON-DETECTION</span>
+          </div>
+          <p class="font-serif text-lg text-primary leading-relaxed">
+            “No recorded observations should not be interpreted as confirmed biological absence.”
+          </p>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest border-l-4 border-secondary shadow-sm rounded-sm">
+          <div class="flex items-center gap-2 mb-2 font-mono text-xs text-secondary font-bold">
+            <span class="material-symbols-outlined text-base">rule</span>
+            <span>PRINCIPLE 3: CORRELATION VS CAUSATION</span>
+          </div>
+          <p class="font-serif text-lg text-primary leading-relaxed">
+            “Observed environmental differences do not establish causation.”
+          </p>
+        </div>
+
+        <div class="p-6 bg-surface-container-lowest border-l-4 border-secondary shadow-sm rounded-sm">
+          <div class="flex items-center gap-2 mb-2 font-mono text-xs text-secondary font-bold">
+            <span class="material-symbols-outlined text-base">rule</span>
+            <span>PRINCIPLE 4: RESOLUTION DEPENDENCY</span>
+          </div>
+          <p class="font-serif text-lg text-primary leading-relaxed">
+            “Environmental estimates depend on dataset resolution, temporal coverage, and data quality.”
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 9. DATA TRANSPARENCY & NAVIGATION -->
+    <section class="py-12 flex flex-wrap items-center justify-between gap-6">
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/#methodology" class="inline-flex items-center gap-2 px-5 py-3 bg-primary text-surface font-mono text-xs tracking-widest uppercase hover:bg-secondary transition-colors rounded shadow-sm">
+          <span>VIEW METHODOLOGY</span>
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+        <a href="/explore" class="inline-flex items-center gap-2 px-5 py-3 bg-surface-container border border-primary/20 text-primary font-mono text-xs tracking-widest uppercase hover:bg-surface-variant transition-colors rounded">
+          <span>VIEW CARTOGRAPHIC MAP &amp; DATA SOURCES</span>
+          <span class="material-symbols-outlined text-sm">map</span>
+        </a>
+      </div>
+
+      <div class="font-mono text-xs text-on-surface-variant text-right">
+        <span>BHĀVA OBSERVATORY · VERSION 2.4 · PROBLEM STATEMENT 82</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JAVASCRIPT: DYNAMIC API BINDING & INTERPOLATION -->
+  <script>
+    async function loadEcologicalInsights() {
+      try {
+        const res = await fetch('/api/insights/ecological-comparison');
+        if (!res.ok) throw new Error(`HTTP error ${res.status}`);
+        const { data } = await res.json();
+
+        // 1. Primary Finding
+        if (data.highOccurrence?.mean !== undefined) {
+          document.getElementById('stat-high-ndvi').textContent = data.highOccurrence.mean.toFixed(4);
+          document.getElementById('bar-high-label').textContent = data.highOccurrence.mean.toFixed(4);
+        }
+        if (data.lowOccurrence?.mean !== undefined) {
+          document.getElementById('stat-low-ndvi').textContent = data.lowOccurrence.mean.toFixed(4);
+          document.getElementById('bar-low-label').textContent = data.lowOccurrence.mean.toFixed(4);
+        }
+        if (data.observedDifference !== undefined) {
+          const sign = data.observedDifference >= 0 ? '+' : '';
+          document.getElementById('stat-diff-val').textContent = `${sign}${data.observedDifference.toFixed(4)}`;
+        }
+        if (data.percentageDifference !== undefined) {
+          const sign = data.percentageDifference >= 0 ? '+' : '';
+          document.getElementById('stat-diff-pct').textContent = `(${sign}${data.percentageDifference.toFixed(1)}%)`;
+        }
+
+        // 2. Dynamic Interpretation
+        if (data.interpretation) {
+          document.getElementById('primary-interpretation-text').textContent = data.interpretation;
+          document.getElementById('api-interpretation-body').textContent = `“${data.interpretation}”`;
+        }
+
+        // 3. Statistical Comparison Breakdown
+        if (data.highOccurrence && data.lowOccurrence) {
+          document.getElementById('stat-mean-high').textContent = data.highOccurrence.mean.toFixed(4);
+          document.getElementById('stat-mean-low').textContent = data.lowOccurrence.mean.toFixed(4);
+
+          document.getElementById('stat-med-high').textContent = data.highOccurrence.median.toFixed(4);
+          document.getElementById('stat-med-low').textContent = data.lowOccurrence.median.toFixed(4);
+
+          document.getElementById('stat-min-high').textContent = data.highOccurrence.min.toFixed(4);
+          document.getElementById('stat-min-low').textContent = data.lowOccurrence.min.toFixed(4);
+
+          document.getElementById('stat-max-high').textContent = data.highOccurrence.max.toFixed(4);
+          document.getElementById('stat-max-low').textContent = data.lowOccurrence.max.toFixed(4);
+        }
+
+        // 4. Bar animations
+        setTimeout(() => {
+          const highWidth = ((data.highOccurrence.mean - 0.10) / 0.15) * 100;
+          const lowWidth = ((data.lowOccurrence.mean - 0.10) / 0.15) * 100;
+          document.getElementById('bar-high').style.width = `${Math.max(10, Math.min(95, highWidth))}%`;
+          document.getElementById('bar-low').style.width = `${Math.max(10, Math.min(95, lowWidth))}%`;
+        }, 150);
+
+      } catch (err) {
+        console.warn('Using baseline verified metrics as API fallback:', err);
+      }
+    }
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', () => {
+        drawer.classList.toggle('hidden');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', loadEcologicalInsights);
+  </script>
+</body>
+</html>

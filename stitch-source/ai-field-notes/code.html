@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>AI Field Notes — BHĀVA Ecological Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #faf8f2;
+        color: #172017;
+      }
+    }
+    ::selection {
+      background-color: #ffdcc3;
+      color: #2f1500;
+    }
+    .specimen-card {
+      background: #ffffff;
+      border: 1px solid rgba(23, 32, 23, 0.08);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .specimen-card:hover {
+      border-color: rgba(46, 111, 64, 0.25);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+  </style>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#faf8f2",
+            "surface-card": "#ffffff",
+            "surface-subtle": "#f3efe4",
+            "primary": "#172017",
+            "forest": "#253d2c",
+            "emerald": "#2e6f40",
+            "secondary": "#914c00",
+            "accent": "#d47e30",
+            "muted": "#636e63"
+          },
+          fontFamily: {
+            "serif": ["EB Garamond", "serif"],
+            "sans": ["\"Source Sans 3\"", "sans-serif"],
+            "mono": ["\"Courier Prime\"", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-sans text-primary antialiased min-h-screen">
+
+  <!-- MINIMAL CLEAN HEADER -->
+  <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur border-b border-primary/10">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 group">
+        <span class="w-7 h-7 rounded bg-forest text-surface flex items-center justify-center font-serif text-base font-bold">भ</span>
+        <div class="flex items-baseline gap-2">
+          <span class="font-serif text-xl tracking-tight text-primary font-bold group-hover:text-emerald transition-colors">BHĀVA</span>
+          <span class="font-mono text-[10px] text-accent tracking-widest uppercase hidden sm:inline">FIELD NOTES</span>
+        </div>
+      </a>
+
+      <!-- Clean Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-mono tracking-wider">
+        <a href="/" class="text-muted hover:text-primary transition-colors">HOME</a>
+        <a href="/explore" class="text-muted hover:text-primary transition-colors flex items-center gap-1.5">
+          <span>MAP</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+        </a>
+        <a href="/insights" class="text-muted hover:text-primary transition-colors">INSIGHTS</a>
+        <a href="/ai-field-notes" class="text-emerald font-bold border-b border-emerald pb-0.5">AI NOTES</a>
+        <a href="/species" class="text-muted hover:text-primary transition-colors">SPECIES</a>
+        <a href="/methodology" class="text-muted hover:text-primary transition-colors">METHODOLOGY</a>
+        <a href="/data-transparency" class="text-muted hover:text-primary transition-colors">TRANSPARENCY</a>
+        <a href="/about" class="text-muted hover:text-primary transition-colors">ABOUT</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-1.5 text-primary rounded" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-xl">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-surface-subtle border-b border-primary/10 px-6 py-4 space-y-2 text-xs font-mono">
+      <a href="/" class="block py-1 text-muted hover:text-primary">HOME</a>
+      <a href="/explore" class="block py-1 text-muted hover:text-primary">EXPLORE MAP</a>
+      <a href="/insights" class="block py-1 text-muted hover:text-primary">INSIGHTS</a>
+      <a href="/ai-field-notes" class="block py-1 text-emerald font-bold">AI NOTES</a>
+      <a href="/species" class="block py-1 text-muted hover:text-primary">SPECIES</a>
+      <a href="/methodology" class="block py-1 text-muted hover:text-primary">METHODOLOGY</a>
+      <a href="/data-sources" class="block py-1 text-muted hover:text-primary">DATA SOURCES</a>
+      <a href="/data-transparency" class="block py-1 text-muted hover:text-primary">TRANSPARENCY</a>
+      <a href="/about" class="block py-1 text-muted hover:text-primary">ABOUT</a>
+    </div>
+  </header>
+
+  <!-- MAIN ARTICLE CONTAINER -->
+  <main class="max-w-4xl mx-auto px-6 py-12 lg:py-16">
+
+    <!-- HERO -->
+    <header class="mb-14">
+      <div class="flex items-center gap-2 text-accent font-mono text-xs uppercase tracking-widest mb-3">
+        <span class="w-2 h-2 rounded-full bg-accent"></span>
+        <span>EVIDENCE-GROUNDED SYNTHESIS</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-primary font-normal tracking-tight leading-[1.1] mb-4">
+        AI FIELD NOTES
+      </h1>
+
+      <p class="font-serif text-xl sm:text-2xl text-muted font-normal leading-relaxed italic mb-8">
+        “Evidence-grounded interpretations from the Bengaluru invasive species dataset.”
+      </p>
+
+      <div class="p-4 bg-surface-subtle rounded-lg border border-primary/5 text-xs text-muted leading-relaxed font-sans">
+        <span class="font-semibold text-primary">Notice:</span> AI is not the source of truth in this study. These field notes interpret only verified empirical values from our database (275 iNaturalist observations, 625 spatial grid cells, and Copernicus Sentinel-2 Level-2A surface reflectance). No causal claims or ungrounded speculations are made.
+      </div>
+    </header>
+
+    <!-- SECTION 1: EVIDENCE SNAPSHOT -->
+    <section class="mb-16">
+      <div class="flex items-baseline justify-between border-b border-primary/10 pb-3 mb-6">
+        <h2 class="font-serif text-2xl text-primary font-normal">Evidence Snapshot</h2>
+        <span class="font-mono text-xs text-muted">VERIFIED METRICS</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono">
+        <div class="specimen-card p-5 rounded-lg">
+          <span class="text-muted text-[11px] block mb-1">TOTAL OBSERVATIONS</span>
+          <span class="font-serif text-3xl font-bold text-primary block" id="snap-obs">275</span>
+          <span class="text-[10px] text-muted block mt-1">100% inside BBox</span>
+        </div>
+
+        <div class="specimen-card p-5 rounded-lg">
+          <span class="text-muted text-[11px] block mb-1">GRID CELLS</span>
+          <span class="font-serif text-3xl font-bold text-primary block" id="snap-cells">625</span>
+          <span class="text-[10px] text-muted block mt-1">25 × 25 grid (~4.8 km²)</span>
+        </div>
+
+        <div class="specimen-card p-5 rounded-lg">
+          <span class="text-muted text-[11px] block mb-1">CELLS WITH OBS</span>
+          <span class="font-serif text-3xl font-bold text-emerald block" id="snap-observed">114</span>
+          <span class="text-[10px] text-muted block mt-1">511 cells with no records</span>
+        </div>
+
+        <div class="specimen-card p-5 rounded-lg">
+          <span class="text-muted text-[11px] block mb-1">NDVI DIFFERENCE</span>
+          <span class="font-serif text-3xl font-bold text-accent block" id="snap-diff">+0.0018</span>
+          <span class="text-[10px] text-muted block mt-1">+1.0% (Small Difference)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OBSERVED PATTERN -->
+    <section class="mb-16">
+      <div class="flex items-baseline justify-between border-b border-primary/10 pb-3 mb-6">
+        <h2 class="font-serif text-2xl text-primary font-normal">Observed Patterns</h2>
+        <span class="font-mono text-xs text-muted">SPATIAL &amp; SPECTRAL</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="specimen-card p-6 rounded-lg">
+          <h3 class="font-serif text-lg font-bold text-primary mb-2">1. Spatial Clustering</h3>
+          <p class="font-sans text-sm text-muted leading-relaxed">
+            Observations of <span class="italic text-primary">Lantana camara</span> cluster across 114 cells around lake margins, urban park buffers, and peri-urban scrub corridors.
+          </p>
+        </div>
+
+        <div class="specimen-card p-6 rounded-lg">
+          <h3 class="font-serif text-lg font-bold text-primary mb-2">2. Surface Greenness</h3>
+          <p class="font-sans text-sm text-muted leading-relaxed">
+            In the 28 March 2024 dry-season benchmark scene, high-occurrence cells had mean NDVI of 0.1814 versus 0.1796 in low-occurrence cells—a small difference of +0.0018 (+1.0%).
+          </p>
+        </div>
+
+        <div class="specimen-card p-6 rounded-lg">
+          <h3 class="font-serif text-lg font-bold text-primary mb-2">3. Scene Composition</h3>
+          <p class="font-sans text-sm text-muted leading-relaxed">
+            Scene Classification Layer (SCL) shows 2.5% vegetation in high cells vs 2.2% in low cells, with over 95% bare soil and built surfaces across both cohorts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ECOLOGICAL READING -->
+    <section class="mb-16">
+      <div class="flex items-baseline justify-between border-b border-primary/10 pb-3 mb-6">
+        <h2 class="font-serif text-2xl text-primary font-normal">Ecological Reading</h2>
+        <span class="font-mono text-xs text-muted">CONTEXTUAL ANALYSIS</span>
+      </div>
+
+      <div class="specimen-card p-8 rounded-lg space-y-6">
+        <p class="font-serif text-2xl text-primary leading-relaxed">
+          The data indicates a slight positive association between recorded <span class="italic font-semibold">Lantana camara</span> presence and dry-season surface greenness.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-primary/5 text-sm text-muted leading-relaxed font-sans">
+          <div>
+            <h4 class="font-mono text-xs font-bold text-primary uppercase mb-1">Evergreen Foliage in Dry Season</h4>
+            <p>
+              In semi-arid Bengaluru, <span class="italic text-primary">Lantana camara</span> retains photosynthetic foliage during March dry spells, while many native deciduous shrubs lose leaves. This localized retention can contribute to minor NDVI stability.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-mono text-xs font-bold text-primary uppercase mb-1">Landscape Heterogeneity</h4>
+            <p>
+              Each grid cell spans ~4.8 km², mixing urban structures, roads, parks, and scrub. The +0.0018 difference reflects broad landscape characteristics rather than isolated shrub measurements.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: WHAT WE CANNOT CONCLUDE -->
+    <section class="mb-16">
+      <div class="flex items-baseline justify-between border-b border-primary/10 pb-3 mb-6">
+        <h2 class="font-serif text-2xl text-primary font-normal">What We Cannot Conclude</h2>
+        <span class="font-mono text-xs text-muted">SCIENTIFIC GUARDRAILS</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 bg-surface-subtle rounded-lg border border-primary/5">
+          <span class="font-mono text-[11px] font-bold text-accent uppercase block mb-1">NO CAUSALITY</span>
+          <p class="font-sans text-sm text-primary leading-relaxed">
+            We cannot conclude that <span class="italic font-semibold">Lantana camara</span> caused the higher NDVI. Cross-sectional data demonstrates co-occurrence, not causation.
+          </p>
+        </div>
+
+        <div class="p-5 bg-surface-subtle rounded-lg border border-primary/5">
+          <span class="font-mono text-[11px] font-bold text-accent uppercase block mb-1">NO ABSENCE CLAIM</span>
+          <p class="font-sans text-sm text-primary leading-relaxed">
+            We cannot conclude that cells with zero recorded observations are biologically free of the species. Zero records simply reflect unrecorded areas.
+          </p>
+        </div>
+
+        <div class="p-5 bg-surface-subtle rounded-lg border border-primary/5">
+          <span class="font-mono text-[11px] font-bold text-accent uppercase block mb-1">RECORDS ≠ ABUNDANCE</span>
+          <p class="font-sans text-sm text-primary leading-relaxed">
+            Observation counts reflect citizen naturalist activity and accessibility rather than true biological population density.
+          </p>
+        </div>
+
+        <div class="p-5 bg-surface-subtle rounded-lg border border-primary/5">
+          <span class="font-mono text-[11px] font-bold text-accent uppercase block mb-1">SINGLE-DATE SCENE</span>
+          <p class="font-sans text-sm text-primary leading-relaxed">
+            Results are based on a 28 March 2024 benchmark scene. Seasonal time-series analysis is required to capture full annual cycles.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: DATA SOURCES & PROVENANCE -->
+    <section class="mb-14 p-6 bg-surface-card specimen-card rounded-lg">
+      <h3 class="font-serif text-xl font-bold text-primary mb-3">Datasets Utilized</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono text-muted">
+        <div>
+          <span class="text-primary font-bold block mb-0.5">iNaturalist Observations</span>
+          <span>275 verified records within Bengaluru BBox</span>
+        </div>
+        <div>
+          <span class="text-primary font-bold block mb-0.5">Sentinel-2 Level-2A</span>
+          <span>10m BOA reflectance (28 March 2024)</span>
+        </div>
+        <div>
+          <span class="text-primary font-bold block mb-0.5">Analytical Grid</span>
+          <span>625 cells (25 × 25, ~4.8 km² each)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER NAVIGATION -->
+    <footer class="pt-8 border-t border-primary/10 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+      <div class="flex items-center gap-4">
+        <a href="/insights" class="px-4 py-2 bg-forest text-surface rounded hover:bg-emerald transition-colors font-medium">
+          ← ECOLOGICAL INSIGHTS
+        </a>
+        <a href="/explore" class="px-4 py-2 border border-primary/20 text-primary rounded hover:bg-surface-subtle transition-colors">
+          VIEW MAP
+        </a>
+      </div>
+      <span class="text-muted">BHĀVA · PROBLEM STATEMENT 82</span>
+    </footer>
+
+  </main>
+
+  <script>
+    // Toggle mobile drawer
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', () => {
+        drawer.classList.toggle('hidden');
+      });
+    }
+
+    // Dynamic API fetch from /api/insights/ai-field-notes
+    async function fetchAiNotes() {
+      try {
+        const res = await fetch('/api/insights/ai-field-notes');
+        if (!res.ok) return;
+        const { data } = await res.json();
+        if (data?.evidenceSnapshot) {
+          const s = data.evidenceSnapshot;
+          if (s.totalObservations) document.getElementById('snap-obs').textContent = s.totalObservations;
+          if (s.gridCells) document.getElementById('snap-cells').textContent = s.gridCells;
+          if (s.cellsWithObservations) document.getElementById('snap-observed').textContent = s.cellsWithObservations;
+          if (s.observedNdviDifference !== undefined) {
+            const sign = s.observedNdviDifference >= 0 ? '+' : '';
+            document.getElementById('snap-diff').textContent = `${sign}${s.observedNdviDifference.toFixed(4)}`;
+          }
+        }
+      } catch (e) {
+        console.warn('Using baseline verified metrics:', e);
+      }
+    }
+    document.addEventListener('DOMContentLoaded', fetchAiNotes);
+  </script>
+</body>
+</html>
