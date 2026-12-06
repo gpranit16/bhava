@@ -4,6 +4,7 @@
   "description": "BHĀVA - Bengaluru Habitat & Vegetation Analysis Ecological Intelligence Backend",
   "main": "src/server.ts",
   "scripts": {
+    "chacha": "npm run dev",
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js"
