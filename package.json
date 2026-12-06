@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "chacha": "npm --prefix backend run dev"
+  },
   "dependencies": {
     "geotiff": "^3.0.5"
   }
